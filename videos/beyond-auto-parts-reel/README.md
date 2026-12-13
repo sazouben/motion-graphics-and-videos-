@@ -38,4 +38,8 @@ Les timings actuels sont estimés ; une fois le VO enregistré, recaler ces vale
 
 ## Éléments provisoires
 
-- Numéro WhatsApp.
+- Aucun (numéro WhatsApp : 0540 84 54 27).
+
+## Transitions
+
+Match cuts (`src/components/match.tsx`) : chaque scène s'ouvre depuis la forme clé de la précédente (formes dans `MATCH`, `src/Root.tsx`).

@@ -4,7 +4,8 @@ import { C, FPS } from "./theme";
 import { SceneHook, SceneThree } from "./scenes/Intro";
 import { SceneAlternator, SceneCoil, SceneStarter } from "./scenes/Parts";
 import { SceneCta, SceneKoppel } from "./scenes/Outro";
-import { Caption, Wipe } from "./components/ui";
+import { Caption } from "./components/ui";
+import { MATCH_DUR, MatchIn, MatchOut, Shape } from "./components/match";
 
 /* Découpage (images à 30 i/s). Ajuster ces valeurs une fois le voice-over enregistré. */
 const SCENES = [
@@ -54,26 +55,29 @@ const scene = (id: string, whatsapp: string) => {
   }
 };
 
-const WIPE_COLORS: string[][] = [
-  [C.yellow, C.blue],
-  [C.blue, C.yellow],
-  [C.yellow, C.navy],
-  [C.blue, C.yellow],
-  [C.yellow, C.koppel],
-  [C.blue, C.yellow],
-];
+/* Forme de raccord de chaque transition : l'élément clé de la scène précédente,
+   depuis lequel la scène suivante s'ouvre (clé = id de la scène entrante). */
+const DISC: Shape = { x: 110, y: 370, w: 860, h: 860, r: 430, fill: "radial-gradient(circle at 40% 30%, #FFFFFF, #DCE8F3 60%)" };
+const MATCH: Record<string, Shape> = {
+  three: { x: 630, y: 1160, w: 380, h: 320, r: 40, fill: C.ink }, // panneau du voyant moteur
+  starter: { x: 69, y: 1180, w: 290, h: 290, r: 145, fill: C.paper }, // cercle du démarreur
+  alternator: DISC, // disque de la pièce 01
+  coil: DISC, // disque de la pièce 02
+  koppel: DISC, // disque de la pièce 03
+  cta: { x: 410, y: 920, w: 230, h: 300, r: 0, fill: "#F7F8FA" }, // face de la boîte KOPPEL centrale
+};
 
 export const BeyondReel: React.FC<Props> = ({ captions, voiceover, music, whatsapp }) => (
   <AbsoluteFill style={{ background: C.deep }}>
-    {SCENES.map((s) => (
-      <Sequence key={s.id} from={s.from} durationInFrames={s.dur}>
-        {scene(s.id, whatsapp)}
-      </Sequence>
-    ))}
-    {SCENES.slice(1).map((s, i) => (
-      // couverture totale à at+13 → coupe exactement sur le début de la scène
-      <Wipe key={s.id} at={s.from - 13} colors={WIPE_COLORS[i]} />
-    ))}
+    {SCENES.map((s, i) => {
+      const next = SCENES[i + 1];
+      const content = <MatchOut at={s.dur} shape={next ? MATCH[next.id] : undefined}>{scene(s.id, whatsapp)}</MatchOut>;
+      return (
+        <Sequence key={s.id} from={s.from} durationInFrames={next ? s.dur + MATCH_DUR : s.dur}>
+          {i === 0 ? content : <MatchIn shape={MATCH[s.id]}>{content}</MatchIn>}
+        </Sequence>
+      );
+    })}
     {captions && CAPTIONS.map(([a, b, t]) => <Caption key={a} from={a} to={b} text={t} />)}
     {voiceover && <Audio src={staticFile(voiceover)} />}
     {music && <Audio src={staticFile(music)} volume={0.18} />}
@@ -88,6 +92,6 @@ export const RemotionRoot: React.FC = () => (
     fps={FPS}
     width={1080}
     height={1920}
-    defaultProps={{ captions: false, voiceover: "", music: "", whatsapp: "0X XX XX XX XX" }}
+    defaultProps={{ captions: false, voiceover: "", music: "", whatsapp: "0540 84 54 27" }}
   />
 );
