@@ -188,7 +188,7 @@ export const Dashboard: React.FC<{
   ];
   return (
     <svg width={width} height={(width * 520) / 900} viewBox="0 0 900 520" overflow="visible">
-      <path d="M30,120 Q450,-20 870,120 L870,470 Q870,510 830,510 L70,510 Q30,510 30,470 Z" fill={C.ink} stroke="#000" strokeWidth={4} />
+      <path d="M30,120 Q450,-20 870,120 L870,470 Q870,510 830,510 L70,510 Q30,510 30,470 Z" fill={C.ink} stroke="rgba(255,255,255,0.35)" strokeWidth={5} />
       <path d="M60,140 Q450,20 840,140 L840,470 L60,470 Z" fill="#101F35" />
       <Gauge cx={235} cy={300} r={150} value={rpm} label="RPM x1000" />
       <Gauge cx={665} cy={300} r={150} value={speed} label="KM/H" />
@@ -369,54 +369,130 @@ export const WhatsGlyph: React.FC<{ size?: number; bg?: string; fg?: string }> =
   </svg>
 );
 
-/* ---------- Boîte produit KOPPEL (aplat 2D avec fausse profondeur) ---------- */
-export const KoppelBox: React.FC<{ width?: number; label: string; children?: React.ReactNode }> = ({
-  width = 300,
-  label,
-  children,
-}) => (
-  <div style={{ width, position: "relative" }}>
-    <svg width={width} height={width * 1.2} viewBox="0 0 300 360" style={{ position: "absolute", inset: 0 }} overflow="visible">
-      <path d="M34,74 L74,34 H304 V324 L264,364 H34 Z" fill="rgba(0,0,0,0.22)" />
-      <path d="M20,60 L60,20 H290 L250,60 Z" fill="#F15A4F" stroke={STROKE} strokeWidth={SW} strokeLinejoin="round" />
-      <path d="M250,60 L290,20 V310 L250,350 Z" fill="#A81A14" stroke={STROKE} strokeWidth={SW} strokeLinejoin="round" />
-      <rect x={20} y={60} width={230} height={290} fill={C.koppel} stroke={STROKE} strokeWidth={SW} strokeLinejoin="round" />
-      <rect x={20} y={60} width={230} height={62} fill={C.ink} />
-      <text x={135} y={104} textAnchor="middle" fill={C.white} fontSize={40} fontFamily="Anton, sans-serif" letterSpacing={4}>
-        KOPPEL
-      </text>
-      <rect x={38} y={138} width={194} height={150} rx={12} fill={C.white} />
-      <rect x={20} y={300} width={230} height={50} fill={C.yellow} stroke={STROKE} strokeWidth={4} />
-      <text x={135} y={334} textAnchor="middle" fill={C.ink} fontSize={label.length > 11 ? 17 : 22} fontWeight={800} fontFamily="sans-serif">
-        {label}
-      </text>
-    </svg>
-    <div
-      style={{
-        position: "absolute",
-        left: (38 / 300) * width,
-        top: (138 / 300) * width,
-        width: (194 / 300) * width,
-        height: (150 / 300) * width,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      {children}
-    </div>
-    <div style={{ height: width * 1.2 }} />
-  </div>
+/* ---------- Logo KOPPEL (redessiné d'après l'emballage : plaque marine, filet blanc, « KÖPPEL Qualité ») ---------- */
+export const KoppelLogo: React.FC<{ width?: number }> = ({ width = 600 }) => (
+  <svg width={width} height={width * 0.34} viewBox="0 0 600 204">
+    <rect x={0} y={0} width={600} height={204} fill={C.koppel} />
+    <rect x={10} y={10} width={580} height={184} fill="none" stroke={C.white} strokeWidth={3} />
+    <text x={300} y={128} textAnchor="middle" fill={C.white} fontFamily="Marcellus, serif" fontSize={124} letterSpacing={6}>
+      KÖPPEL
+    </text>
+    <text x={540} y={176} textAnchor="end" fill={C.white} fontFamily="Poppins, sans-serif" fontWeight={500} fontStyle="italic" fontSize={34}>
+      Qualité
+    </text>
+  </svg>
 );
 
-/* ---------- Logo Beyond Auto Parts (provisoire) ---------- */
-export const BeyondMark: React.FC<{ size?: number; rot?: number }> = ({ size = 160, rot = 0 }) => (
-  <svg width={size} height={size} viewBox="0 0 160 160">
-    <g transform={`rotate(${rot} 80 80)`}>
-      <path d={gearPath(80, 80, 74, 12, 0.16)} fill={C.yellow} stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />
-    </g>
-    <circle cx={80} cy={80} r={44} fill={C.ink} />
-    <path d="M62,56 L92,80 L62,104" stroke={C.yellow} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M84,56 L114,80 L84,104" stroke={C.white} strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
+/* ---------- Boîte produit KOPPEL (aplat 2D inspiré de l'emballage réel) ---------- */
+export const KoppelBox: React.FC<{ width?: number; children?: React.ReactNode }> = ({ width = 300, children }) => {
+  const s = width / 300;
+  return (
+    <div style={{ width, height: width * 1.25, position: "relative" }}>
+      <svg width={width} height={width * 1.25} viewBox="0 0 300 375" style={{ position: "absolute", inset: 0 }} overflow="visible">
+        <defs>
+          <pattern id="kp-watermark" width="120" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+            <text x={0} y={30} fontFamily="Marcellus, serif" fontSize={24} fill="#C9CFDA">KÖPPEL</text>
+          </pattern>
+        </defs>
+        <path d="M34,78 L74,38 H304 V334 L264,374 H34 Z" fill="rgba(0,0,0,0.3)" />
+        {/* dessus et côté */}
+        <path d="M20,60 L60,20 H290 L250,60 Z" fill="#F4F5F7" stroke="#9AA3B5" strokeWidth={2} />
+        <path d="M250,60 L290,20 V320 L250,360 Z" fill={C.koppel} />
+        <path d="M250,60 L290,20 V60 L250,100 Z" fill="#D4D9E2" />
+        {/* face avant blanche avec filigrane */}
+        <rect x={20} y={60} width={230} height={300} fill="#F7F8FA" />
+        <rect x={20} y={60} width={230} height={300} fill="url(#kp-watermark)" />
+        {/* plaque logo */}
+        <rect x={40} y={78} width={190} height={64} fill={C.koppel} />
+        <rect x={44} y={82} width={182} height={56} fill="none" stroke={C.white} strokeWidth={1.5} />
+        <text x={135} y={120} textAnchor="middle" fill={C.white} fontFamily="Marcellus, serif" fontSize={36} letterSpacing={2}>
+          KÖPPEL
+        </text>
+        <text x={212} y={134} textAnchor="end" fill={C.white} fontFamily="Poppins, sans-serif" fontStyle="italic" fontSize={11}>
+          Qualité
+        </text>
+        {/* bandeau bleu + filet jaune en bas */}
+        <rect x={20} y={290} width={230} height={70} fill={C.koppel} />
+        <rect x={20} y={284} width={230} height={6} fill={C.yellow} />
+        <rect x={20} y={290} width={14} height={70} fill={C.yellow} />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          left: 48 * s,
+          top: 152 * s,
+          width: 174 * s,
+          height: 126 * s,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
+
+/* ---------- Logo Beyond Auto Parts (version à plat redessinée d'après le logo fourni) ---------- */
+const halfGear = (cx: number, cy: number, R: number) => {
+  const teeth = [200, 235, 270, 305, 340];
+  const h = R * 0.17;
+  const rin = R * 0.85;
+  const pts: string[] = [];
+  for (let a = 180; a <= 360; a += 0.5) {
+    const tooth = teeth.some((t) => Math.abs(a - t) <= 6.5);
+    const r = tooth ? R + h : R;
+    const rad = (a * Math.PI) / 180;
+    pts.push(`${(cx + Math.cos(rad) * r).toFixed(1)},${(cy + Math.sin(rad) * r).toFixed(1)}`);
+  }
+  return `M${pts.join(" L")} L${cx + rin},${cy} A${rin},${rin} 0 0 0 ${cx - rin},${cy} Z`;
+};
+
+export const BeyondLogo: React.FC<{ width?: number; gearRot?: number; draw?: number }> = ({ width = 800, gearRot = 0, draw = 1 }) => {
+  const R = 290;
+  const cx = 650;
+  const cy = 380;
+  const rw = R * 0.74;
+  const rwi = R * 0.65;
+  return (
+    <svg width={width} height={(width * 640) / 1300} viewBox="0 0 1300 640" overflow="visible">
+      <defs>
+        <linearGradient id="bap-y" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FBEA4A" />
+          <stop offset="1" stopColor="#E9C913" />
+        </linearGradient>
+        <clipPath id="bap-clip">
+          <rect x={0} y={0} width={1300} height={cy} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#bap-clip)" opacity={draw}>
+        <g transform={`rotate(${gearRot} ${cx} ${cy})`}>
+          <path d={halfGear(cx, cy, R)} fill="url(#bap-y)" />
+        </g>
+      </g>
+      <path
+        d={`M${cx - rw},${cy} A${rw},${rw} 0 0 1 ${cx + rw},${cy} L${cx + rwi},${cy} A${rwi},${rwi} 0 0 0 ${cx - rwi},${cy} Z`}
+        fill="#F2F4F7"
+        opacity={draw}
+      />
+      <text x={cx} y={cy + 140} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={800} fontSize={98}>
+        <tspan fill="#2A9AD6">BEYOND</tspan>
+        <tspan fill="#F6D81F"> AUTO PARTS</tspan>
+      </text>
+      <rect x={322} y={cy + 208} width={92} height={9} rx={2} fill="#C9CED6" />
+      <rect x={886} y={cy + 208} width={92} height={9} rx={2} fill="#C9CED6" />
+      <text x={cx} y={cy + 225} textAnchor="middle" fill="#F6D81F" fontFamily="Montserrat, sans-serif" fontWeight={700} fontSize={34} letterSpacing={6}>
+        PIÈCES DÉTACHÉES
+      </text>
+    </svg>
+  );
+};
+
+/* Petit pictogramme (engrenage) réutilisé dans l'en-tête WhatsApp. */
+export const BeyondMark: React.FC<{ size?: number }> = ({ size = 64 }) => (
+  <svg width={size} height={size * 0.62} viewBox="190 90 420 220">
+    <path d={halfGear(400, 300, 190)} fill="#F6D81F" />
+    <path d="M259,300 A141,141 0 0 1 541,300 L525,300 A125,125 0 0 0 275,300 Z" fill="#F2F4F7" />
   </svg>
 );

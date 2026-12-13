@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C, FONT_DISPLAY, FONT_SANS, ease, float, pop } from "../theme";
+import { C, FONT_AR, FONT_DISPLAY, FONT_SANS, ease, float, pop } from "../theme";
 import { Alternator, BatteryIcon, BigBattery, BoltIcon, Car, IgnitionCoil, IgnitionKey, Starter, WarnIcon } from "../components/art";
 import { Backdrop, Burst, Kinetic, Pill, Road, SpeedLines, Sticker } from "../components/ui";
 
@@ -18,7 +18,7 @@ const PartReveal: React.FC<{
   const ring = ease(f, [0, 30], [0, 1]);
   return (
     <AbsoluteFill>
-      <Backdrop bg={C.yellow} ray="rgba(255,255,255,0.22)" grid="rgba(15,27,45,0.08)" />
+      <Backdrop variant="blue" />
       {/* cercle de fond */}
       <div
         style={{
@@ -28,8 +28,8 @@ const PartReveal: React.FC<{
           width: 860,
           height: 860,
           borderRadius: "50%",
-          background: C.paper,
-          border: `10px solid ${C.ink}`,
+          background: "radial-gradient(circle at 40% 35%, #FFFFFF, #DCE8F3 70%)",
+          boxShadow: "0 40px 90px rgba(0,0,0,0.4), 0 0 0 14px rgba(255,255,255,0.12)",
           transform: `scale(${ring})`,
         }}
       />
@@ -39,9 +39,10 @@ const PartReveal: React.FC<{
           cy={artTop + 330}
           r={480}
           fill="none"
-          stroke={C.ink}
-          strokeWidth={6}
-          strokeDasharray="20 22"
+          stroke={C.yellow}
+          strokeWidth={5}
+          strokeDasharray="4 26"
+          strokeLinecap="round"
           transform={`rotate(${f * 0.8} 540 ${artTop + 330})`}
           opacity={ring}
         />
@@ -54,14 +55,14 @@ const PartReveal: React.FC<{
           top: 200,
           fontFamily: FONT_DISPLAY,
           fontSize: 190,
-          color: C.ink,
+          color: C.yellow,
           lineHeight: 1,
           opacity: ease(f, [2, 12], [0, 1]),
           transform: `translateX(${ease(f, [2, 16], [-80, 0])}px)`,
         }}
       >
         {num}
-        <span style={{ fontSize: 60, marginLeft: 10, fontFamily: FONT_SANS, fontWeight: 800 }}>/03</span>
+        <span style={{ fontSize: 60, marginLeft: 10, fontFamily: FONT_SANS, fontWeight: 800, color: C.white, opacity: 0.6 }}>/03</span>
       </div>
       {/* illustration */}
       <div
@@ -81,10 +82,10 @@ const PartReveal: React.FC<{
       </div>
       {/* nom de la pièce */}
       <div style={{ position: "absolute", top: artTop + 740, width: "100%", display: "flex", justifyContent: "center" }}>
-        <Sticker text={name} start={10} size={nameSize} bg={C.ink} color={C.yellow} />
+        <Sticker text={name} start={10} size={nameSize} bg={C.yellow} color={C.ink} />
       </div>
       <div style={{ position: "absolute", top: artTop + 930, width: "100%", display: "flex", justifyContent: "center" }}>
-        <Pill text={role} start={26} bg={C.white} color={C.ink} size={46} icon={<BoltIcon size={52} />} />
+        <Pill text={role} start={26} size={50} icon={<BoltIcon size={52} />} />
       </div>
     </AbsoluteFill>
   );
@@ -106,7 +107,7 @@ export const SceneStarter: React.FC = () => {
         <AbsoluteFill style={{ transform: `scale(${1 + out * 0.4})`, opacity: 1 - out }}>
           <Backdrop />
           <div style={{ position: "absolute", top: 210, width: "100%" }}>
-            <Kinetic text={"Elle ne\ndémarre pas ?"} start={2} size={140} highlight={["démarre"]} />
+            <Kinetic text={"ما حبتش\nتنود؟"} start={2} size={160} highlight={["تنود"]} />
           </div>
           <div style={{ position: "absolute", left: 540 - 210, top: 620, transform: `scale(${keyIn})` }}>
             <IgnitionKey turn={turn} width={420} />
@@ -121,15 +122,16 @@ export const SceneStarter: React.FC = () => {
                 position: "absolute",
                 left: i ? 640 : 120,
                 top: i ? 1090 : 1060,
-                fontFamily: FONT_DISPLAY,
-                fontSize: 96,
-                color: C.red,
+                fontFamily: FONT_AR,
+                fontWeight: 900,
+                fontSize: 110,
+                color: C.yellow,
                 transform: `scale(${s}) rotate(${i ? 10 : -12}deg)`,
                 opacity: f >= t ? o : 0,
-                WebkitTextStroke: `4px ${C.ink}`,
+                textShadow: `6px 6px 0 ${C.ink}`,
               }}
             >
-              CLIC !
+              تَك!
             </div>
           ))}
         </AbsoluteFill>
@@ -138,8 +140,8 @@ export const SceneStarter: React.FC = () => {
         <PartReveal
           f={f - REVEAL}
           num="01"
-          name="Démarreur"
-          role="Lance le moteur au démarrage"
+          name="الديمارور"
+          role="يدوّر الموتور"
           art={<Starter width={760} gearRot={(f - REVEAL) * 9} />}
         />
       )}
@@ -162,7 +164,7 @@ export const SceneAlternator: React.FC = () => {
         <AbsoluteFill style={{ transform: `scale(${1 + out * 0.4})`, opacity: 1 - out }}>
           <Backdrop />
           <div style={{ position: "absolute", top: 210, width: "100%" }}>
-            <Kinetic text={"Batterie\nà plat ?"} start={2} size={150} highlight={["plat"]} />
+            <Kinetic text={"الباتري\nتفرغ؟"} start={2} size={170} highlight={["تفرغ"]} />
           </div>
           <div style={{ position: "absolute", left: 540 - 300, top: 680, transform: `scale(${pop(f, 0, 12, 130)}) rotate(${f > 70 ? Math.sin(f * 2) * 2 : 0}deg)` }}>
             <BigBattery level={level} width={600} />
@@ -195,7 +197,7 @@ export const SceneAlternator: React.FC = () => {
       )}
       {f >= REVEAL - 2 && (
         <AbsoluteFill>
-          <PartReveal f={rf} num="02" name="Alternateur" role="Recharge la batterie en roulant" art={<Alternator width={600} rot={rf * 8} />} />
+          <PartReveal f={rf} num="02" name="الألترناتور" role="يشارجي الباتري" art={<Alternator width={600} rot={rf * 8} />} />
           {/* flux d'énergie vers une petite batterie qui se recharge */}
           <div style={{ position: "absolute", right: 60, top: 230, transform: `scale(${pop(rf, 36, 12, 140)})` }}>
             <BigBattery level={recharge} width={250} />
@@ -244,7 +246,7 @@ export const SceneCoil: React.FC = () => {
           <Backdrop />
           <SpeedLines speed={60 * speed} opacity={0.14 * speed} />
           <div style={{ position: "absolute", top: 210, width: "100%" }}>
-            <Kinetic text={"Elle cale\nen roulant ?"} start={2} size={140} highlight={["cale"]} />
+            <Kinetic text={"ترقدلك\nفي الطريق؟"} start={2} size={160} highlight={["ترقدلك"]} />
           </div>
           <Road y={1350} speed={36} offset={dist} />
           <div style={{ position: "absolute", left: 540 - 330, top: 1065, transform: `rotate(${jolt * 0.25}deg) translateX(${jolt}px)`, transformOrigin: "80% 100%" }}>
@@ -278,9 +280,9 @@ export const SceneCoil: React.FC = () => {
         <PartReveal
           f={rf}
           num="03"
-          name="Bobine d'allumage"
-          nameSize={84}
-          role="Crée l'étincelle d'allumage"
+          name="البوبين دالوماج"
+          nameSize={96}
+          role="تعطي الشرارة"
           art={
             <div style={{ transform: "rotate(-28deg)" }}>
               <IgnitionCoil width={300} spark={spark} />

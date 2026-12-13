@@ -2,29 +2,43 @@ import { Easing, interpolate, spring } from "remotion";
 // Polices embarquées localement (aucun accès réseau nécessaire au rendu).
 import "@fontsource/anton/400.css";
 import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/800.css";
+import "@fontsource/cairo/700.css";
+import "@fontsource/cairo/800.css";
+import "@fontsource/cairo/900.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/montserrat/800.css";
+import "@fontsource/marcellus/400.css";
 
 export const FONT_DISPLAY = "Anton";
 export const FONT_SANS = "Poppins";
+export const FONT_AR = "Cairo";
+export const FONT_LOGO = "Montserrat";
+export const FONT_KOPPEL = "Marcellus";
 
-// Direction artistique : papier clair, encre marine, jaune électrique, rouge alerte.
+// Palette tirée des logos Beyond Auto Parts (bleu + jaune) et KOPPEL (marine + blanc).
 export const C = {
-  paper: "#F4F0E6",
-  paperDark: "#E9E3D3",
-  ink: "#0F1B2D",
-  inkSoft: "#2A3A52",
-  yellow: "#FFC21A",
-  orange: "#FF7A1A",
+  paper: "#EEF3F8",
+  paperDark: "#DCE5EF",
+  ink: "#0A1433",
+  inkSoft: "#1E2F5E",
+  deep: "#060E2B",
+  navy: "#0C1C4F",
+  blue: "#1F8FC9",
+  blueLight: "#4FB8EA",
+  blueDeep: "#0B4A73",
+  yellow: "#F6D81F",
+  yellowDeep: "#E0B800",
+  orange: "#FF9A1F",
   red: "#E8322B",
   green: "#25D366",
   greenDark: "#128C4B",
   white: "#FFFFFF",
-  steel: "#9AA6B8",
+  steel: "#A9B4C4",
   steelDark: "#5E6B80",
   copper: "#C8743A",
-  koppel: "#D7261E",
+  koppel: "#1D2D78",
 };
 
 export const FPS = 30;

@@ -55,16 +55,16 @@ const scene = (id: string, whatsapp: string) => {
 };
 
 const WIPE_COLORS: string[][] = [
-  [C.red, C.ink],
-  [C.yellow, C.ink],
-  [C.ink, C.yellow],
-  [C.ink, C.yellow],
+  [C.yellow, C.blue],
+  [C.blue, C.yellow],
+  [C.yellow, C.navy],
+  [C.blue, C.yellow],
   [C.yellow, C.koppel],
-  [C.ink, C.green],
+  [C.blue, C.yellow],
 ];
 
 export const BeyondReel: React.FC<Props> = ({ captions, voiceover, music, whatsapp }) => (
-  <AbsoluteFill style={{ background: C.paper }}>
+  <AbsoluteFill style={{ background: C.deep }}>
     {SCENES.map((s) => (
       <Sequence key={s.id} from={s.from} durationInFrames={s.dur}>
         {scene(s.id, whatsapp)}
@@ -88,6 +88,6 @@ export const RemotionRoot: React.FC = () => (
     fps={FPS}
     width={1080}
     height={1920}
-    defaultProps={{ captions: true, voiceover: "", music: "", whatsapp: "0X XX XX XX XX" }}
+    defaultProps={{ captions: false, voiceover: "", music: "", whatsapp: "0X XX XX XX XX" }}
   />
 );

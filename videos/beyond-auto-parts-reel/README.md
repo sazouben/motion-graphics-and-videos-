@@ -16,7 +16,7 @@ Aperçu interactif : `npm run dev`.
 
 | Prop        | Rôle                                                    |
 | ----------- | ------------------------------------------------------- |
-| `captions`  | Sous-titres darija du VO (true par défaut)              |
+| `captions`  | Sous-titres darija du VO (false par défaut)             |
 | `voiceover` | Fichier audio du VO dans `public/` (ex. `vo.mp3`)       |
 | `music`     | Musique de fond dans `public/` (volume 0.18)            |
 | `whatsapp`  | Numéro affiché sur l'écran de fin                       |
@@ -28,7 +28,14 @@ Exemple : `--props='{"voiceover":"vo.mp3","whatsapp":"05 55 12 34 56"}'`
 Le découpage est dans `src/Root.tsx` (`SCENES` et `CAPTIONS`, en images à 30 i/s).
 Les timings actuels sont estimés ; une fois le VO enregistré, recaler ces valeurs.
 
+## Identité visuelle (v2)
+
+- Palette tirée des logos : bleu et jaune Beyond Auto Parts, marine KOPPEL.
+- Fond en vagues, halos et rubans lumineux animés (`Backdrop` dans `src/components/ui.tsx`).
+- Textes courts en darija, écriture arabe (police Cairo).
+- Logos Beyond Auto Parts et KOPPEL redessinés à plat d'après les fichiers fournis
+  (`BeyondLogo`, `KoppelLogo` dans `src/components/art.tsx`). À remplacer par les fichiers vectoriels officiels s'ils sont fournis.
+
 ## Éléments provisoires
 
-- Logo Beyond Auto Parts (`BeyondMark` dans `src/components/art.tsx`) et wordmark KOPPEL.
 - Numéro WhatsApp.

@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C, FONT_DISPLAY, FONT_SANS, ease, float, pop } from "../theme";
+import { C, FONT_AR, FONT_DISPLAY, ease, float, pop } from "../theme";
 import { BigBattery, Car, Dashboard, EngineIcon, Starter, Alternator, IgnitionCoil } from "../components/art";
 import { Backdrop, Burst, Kinetic, SpeedLines } from "../components/ui";
 
@@ -21,7 +21,7 @@ export const SceneHook: React.FC = () => {
       {/* Partie A : tableau de bord */}
       <AbsoluteFill style={{ opacity: 1 - dashOut, transform: `translateY(${-dashOut * 300}px)` }}>
         <div style={{ position: "absolute", top: 240, width: "100%" }}>
-          <Kinetic text={"Problème\nélectrique ?"} start={6} size={150} highlight={["électrique"]} />
+          <Kinetic text={"مشكل\nكهربائي؟"} start={6} size={170} highlight={["كهربائي"]} />
         </div>
         <div
           style={{
@@ -67,18 +67,18 @@ const SymptomCard: React.FC<{ f: number; start: number; title: string; idx: numb
         height: 320,
         transform: `translateX(${x}px) rotate(${(idx % 2 ? 1.5 : -1.5) + float(f, 0.6, 0.08, idx)}deg)`,
         background: C.white,
-        border: `8px solid ${C.ink}`,
         borderRadius: 40,
-        boxShadow: `14px 14px 0 ${C.ink}`,
+        boxShadow: `0 24px 60px rgba(0,0,0,0.35), 0 0 0 6px rgba(255,255,255,0.18)`,
         display: "flex",
+        flexDirection: "row-reverse",
         alignItems: "center",
         overflow: "hidden",
       }}
     >
-      <div style={{ width: 380, height: "100%", background: accent, display: "flex", alignItems: "center", justifyContent: "center", borderRight: `8px solid ${C.ink}` }}>
+      <div style={{ width: 380, height: "100%", background: accent, display: "flex", alignItems: "center", justifyContent: "center", borderLeft: `6px solid ${C.ink}` }}>
         {children}
       </div>
-      <div style={{ flex: 1, padding: "0 36px", fontFamily: FONT_DISPLAY, fontSize: 76, lineHeight: 1.02, color: C.ink, textTransform: "uppercase", whiteSpace: "pre-line" }}>
+      <div style={{ flex: 1, padding: "0 40px", fontFamily: FONT_AR, fontWeight: 900, fontSize: 82, lineHeight: 1.15, color: C.ink, direction: "rtl", textAlign: "right", whiteSpace: "pre-line" }}>
         {title}
       </div>
     </div>
@@ -92,17 +92,17 @@ const Symptoms: React.FC<{ f: number }> = ({ f }) => {
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 230, width: "100%" }}>
-        <Kinetic text={"Ça ne va pas ?"} start={0} size={120} highlight={[]} />
+        <Kinetic text={"واش بيها؟"} start={0} size={140} />
       </div>
-      <SymptomCard f={f} start={6} idx={0} title={"Démarrage\ndifficile"} accent={C.yellow}>
+      <SymptomCard f={f} start={6} idx={0} title={"ما تشعلش\nمليح"} accent={C.yellow}>
         <div style={{ transform: `translate(${sputter}px, ${Math.abs(sputter) * -0.6}px)` }}>
           <Car width={330} smoke={f > 14 ? 0.5 + 0.5 * Math.sin(f * 0.3) : 0} lightsOn={false} />
         </div>
       </SymptomCard>
-      <SymptomCard f={f} start={36} idx={1} title={"Batterie\nqui lâche"} accent="#FFE3DD">
+      <SymptomCard f={f} start={36} idx={1} title={"الباتري\nتلاشي"} accent={C.paperDark}>
         <BigBattery level={level} width={290} />
       </SymptomCard>
-      <SymptomCard f={f} start={70} idx={2} title={"Moteur\ndéfaillant"} accent={C.ink}>
+      <SymptomCard f={f} start={70} idx={2} title={"الموتور\nضعيف"} accent={C.ink}>
         <div style={{ transform: `scale(${0.9 + enginePulse * 0.15})`, filter: `drop-shadow(0 0 ${20 * enginePulse}px ${C.orange})` }}>
           <EngineIcon size={210} color={C.orange} />
         </div>
@@ -122,8 +122,8 @@ export const SceneThree: React.FC = () => {
   ];
   return (
     <AbsoluteFill>
-      <Backdrop bg={C.ink} ray="rgba(255,255,255,0.04)" grid="rgba(255,255,255,0.06)" />
-      <SpeedLines color={C.yellow} opacity={0.12} speed={50} />
+      <Backdrop variant="blue" />
+      <SpeedLines color={C.white} opacity={0.08} speed={50} />
       <div style={{ position: "absolute", left: 540, top: 520 }}>
         <Burst start={4} size={360} color={C.yellow} count={14} />
       </div>
@@ -138,13 +138,13 @@ export const SceneThree: React.FC = () => {
           lineHeight: 1,
           color: C.yellow,
           transform: `scale(${big}) rotate(${(1 - big) * -20}deg)`,
-          textShadow: `16px 16px 0 ${C.red}`,
+          textShadow: `14px 14px 0 ${C.blueDeep}`,
         }}
       >
         3
       </div>
       <div style={{ position: "absolute", top: 830, width: "100%" }}>
-        <Kinetic text={"pièces\nélectromécaniques"} start={12} size={112} color={C.white} highlight={["électromécaniques"]} highlightColor={C.yellow} />
+        <Kinetic text={"قطع\nهوما السبب؟"} start={12} size={130} highlight={["قطع"]} />
       </div>
       <div style={{ position: "absolute", top: 1180, width: "100%", display: "flex", justifyContent: "center", gap: 36 }}>
         {parts.map((p, i) => {
@@ -157,7 +157,7 @@ export const SceneThree: React.FC = () => {
                 height: 290,
                 borderRadius: "50%",
                 background: C.paper,
-                border: `8px solid ${C.yellow}`,
+                border: `6px solid ${C.yellow}`, boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -175,9 +175,9 @@ export const SceneThree: React.FC = () => {
                   width: 70,
                   height: 70,
                   borderRadius: "50%",
-                  background: C.red,
-                  color: C.white,
-                  fontFamily: FONT_SANS,
+                  background: C.yellow,
+                  color: C.ink,
+                  fontFamily: FONT_AR,
                   fontWeight: 800,
                   fontSize: 46,
                   display: "flex",
@@ -185,14 +185,11 @@ export const SceneThree: React.FC = () => {
                   justifyContent: "center",
                 }}
               >
-                ?
+                ؟
               </div>
             </div>
           );
         })}
-      </div>
-      <div style={{ position: "absolute", top: 1520, width: "100%", textAlign: "center", fontFamily: FONT_SANS, fontWeight: 700, fontSize: 46, color: C.steel, opacity: ease(f, [70, 85], [0, 1]) }}>
-        …qui peuvent être la cause du problème
       </div>
     </AbsoluteFill>
   );

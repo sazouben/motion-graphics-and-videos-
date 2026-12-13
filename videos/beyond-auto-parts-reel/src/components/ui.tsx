@@ -1,102 +1,140 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C, FONT_DISPLAY, FONT_SANS, ease, pop } from "../theme";
+import { C, FONT_AR, FONT_SANS, ease, pop } from "../theme";
 
-/* ---------- Fond : papier + grille + rayons qui tournent lentement ---------- */
-export const Backdrop: React.FC<{ bg?: string; ray?: string; grid?: string; rays?: boolean }> = ({
-  bg = C.paper,
-  ray = "rgba(15,27,45,0.045)",
-  grid = "rgba(15,27,45,0.06)",
-  rays = true,
-}) => {
+/* ---------- Fond : dégradé + halos qui dérivent + vagues et rubans lumineux ---------- */
+type Variant = "deep" | "blue" | "koppel";
+const VARIANTS: Record<Variant, { base: [string, string]; blobs: string[]; waves: string[]; ribbons: string[] }> = {
+  deep: {
+    base: ["#0B2058", "#040A22"],
+    blobs: ["rgba(31,143,201,0.55)", "rgba(29,45,120,0.7)", "rgba(246,216,31,0.16)"],
+    waves: ["#123A86", "#0E2A6B", "#1F8FC9"],
+    ribbons: ["#4FB8EA", "#F6D81F"],
+  },
+  blue: {
+    base: ["#1170A8", "#071C4A"],
+    blobs: ["rgba(79,184,234,0.55)", "rgba(12,28,79,0.6)", "rgba(246,216,31,0.22)"],
+    waves: ["#1F8FC9", "#0B4A73", "#4FB8EA"],
+    ribbons: ["#F6D81F", "#FFFFFF"],
+  },
+  koppel: {
+    base: ["#22348A", "#070F33"],
+    blobs: ["rgba(64,96,210,0.55)", "rgba(7,15,51,0.7)", "rgba(246,216,31,0.18)"],
+    waves: ["#2A3F9E", "#16246A", "#3D5BC4"],
+    ribbons: ["#F6D81F", "#9FB6FF"],
+  },
+};
+
+const wavePath = (f: number, y: number, amp: number, freq: number, phase: number, speed: number, toTop = false) => {
+  const pts: string[] = [];
+  for (let x = -60; x <= 1140; x += 30) {
+    const yy =
+      y +
+      amp * Math.sin(x * freq + phase + f * speed) +
+      amp * 0.45 * Math.sin(x * freq * 2.1 + phase * 1.7 - f * speed * 1.4);
+    pts.push(`${x},${yy.toFixed(1)}`);
+  }
+  const edge = toTop ? -40 : 1960;
+  return `M-60,${edge} L${pts.join(" L")} L1140,${edge} Z`;
+};
+
+const ribbonPath = (f: number, y: number, amp: number, phase: number, speed: number) => {
+  const pts: string[] = [];
+  for (let x = -80; x <= 1160; x += 24) {
+    const yy = y + amp * Math.sin(x * 0.0042 + phase + f * speed) + amp * 0.35 * Math.sin(x * 0.011 - f * speed * 1.6 + phase);
+    pts.push(`${x},${yy.toFixed(1)}`);
+  }
+  return `M${pts.join(" L")}`;
+};
+
+export const Backdrop: React.FC<{ variant?: Variant; calm?: boolean }> = ({ variant = "deep", calm = false }) => {
   const f = useCurrentFrame();
-  const n = 24;
+  const v = VARIANTS[variant];
+  const k = calm ? 0.5 : 1;
+  const blob = (i: number, x: number, y: number, r: number) => {
+    const bx = x + Math.sin(f * 0.012 * k + i * 2) * 160;
+    const by = y + Math.cos(f * 0.01 * k + i * 1.3) * 200;
+    return `radial-gradient(circle ${r}px at ${bx}px ${by}px, ${v.blobs[i]}, transparent 70%)`;
+  };
+  const id = `g-${variant}`;
   return (
-    <AbsoluteFill style={{ background: bg, overflow: "hidden" }}>
-      {rays && (
-        <svg
-          width={2600}
-          height={2600}
-          viewBox="-1300 -1300 2600 2600"
-          style={{ position: "absolute", left: 540 - 1300, top: 960 - 1300, transform: `rotate(${f * 0.12}deg)` }}
-        >
-          {Array.from({ length: n }, (_, i) => {
-            const a0 = (i / n) * Math.PI * 2;
-            const a1 = a0 + Math.PI / n;
-            return (
-              <path
-                key={i}
-                d={`M0,0 L${Math.cos(a0) * 1300},${Math.sin(a0) * 1300} L${Math.cos(a1) * 1300},${Math.sin(a1) * 1300} Z`}
-                fill={ray}
-              />
-            );
-          })}
-        </svg>
-      )}
-      <AbsoluteFill
-        style={{
-          backgroundImage: `radial-gradient(${grid} 3px, transparent 3.5px)`,
-          backgroundSize: "54px 54px",
-          backgroundPosition: `${(f * 0.6) % 54}px ${(f * 0.6) % 54}px`,
-        }}
-      />
+    <AbsoluteFill style={{ overflow: "hidden", background: `linear-gradient(170deg, ${v.base[0]}, ${v.base[1]})` }}>
+      <AbsoluteFill style={{ background: [blob(0, 900, 350, 900), blob(1, 150, 1300, 1000), blob(2, 820, 1650, 650)].join(",") }} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          {v.waves.map((c, i) => (
+            <linearGradient key={i} id={`${id}-w${i}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor={c} stopOpacity={0.85} />
+              <stop offset="1" stopColor={c} stopOpacity={0.05} />
+            </linearGradient>
+          ))}
+          {v.ribbons.map((c, i) => (
+            <linearGradient key={i} id={`${id}-r${i}`} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor={c} stopOpacity={0} />
+              <stop offset="0.45" stopColor={c} stopOpacity={1} />
+              <stop offset="1" stopColor={c} stopOpacity={0} />
+            </linearGradient>
+          ))}
+        </defs>
+        {/* vagues du haut */}
+        <path d={wavePath(f * k, 260, 70, 0.004, 0.5, 0.03, true)} fill={`url(#${id}-w1)`} opacity={0.55} />
+        <path d={wavePath(f * k, 170, 50, 0.006, 2.2, -0.025, true)} fill={`url(#${id}-w0)`} opacity={0.35} />
+        {/* vagues du bas, superposées */}
+        <path d={wavePath(f * k, 1500, 90, 0.0035, 1.0, 0.028)} fill={`url(#${id}-w0)`} opacity={0.45} />
+        <path d={wavePath(f * k, 1620, 70, 0.005, 3.1, -0.032)} fill={`url(#${id}-w1)`} opacity={0.6} />
+        <path d={wavePath(f * k, 1760, 55, 0.006, 4.4, 0.036)} fill={`url(#${id}-w2)`} opacity={0.35} />
+        {/* rubans lumineux : trait large et doux + trait fin et vif */}
+        {[
+          { y: 1440, amp: 120, ph: 0.3, sp: 0.02, c: 0 },
+          { y: 420, amp: 90, ph: 2.4, sp: -0.018, c: 1 },
+          { y: 1580, amp: 80, ph: 4.0, sp: 0.026, c: 1 },
+        ].map((r, i) => {
+          const d = ribbonPath(f * k, r.y, r.amp, r.ph, r.sp);
+          return (
+            <g key={i}>
+              <path d={d} stroke={`url(#${id}-r${r.c})`} strokeWidth={26} fill="none" opacity={0.14} strokeLinecap="round" />
+              <path d={d} stroke={`url(#${id}-r${r.c})`} strokeWidth={10} fill="none" opacity={0.22} strokeLinecap="round" />
+              <path d={d} stroke={`url(#${id}-r${r.c})`} strokeWidth={3} fill="none" opacity={0.9} strokeLinecap="round" />
+            </g>
+          );
+        })}
+      </svg>
+      {/* vignette */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(2,6,22,0.55) 100%)" }} />
     </AbsoluteFill>
   );
 };
 
-/* ---------- Titre cinétique : chaque mot monte depuis un masque ---------- */
+/* ---------- Titre cinétique (arabe, de droite à gauche) : chaque mot monte depuis un masque ---------- */
 export const Kinetic: React.FC<{
   text: string;
   start: number;
   size?: number;
   color?: string;
   stagger?: number;
-  font?: "display" | "sans";
   highlight?: string[];
   highlightColor?: string;
-  align?: "center" | "left";
   lineHeight?: number;
-}> = ({
-  text,
-  start,
-  size = 120,
-  color = C.ink,
-  stagger = 3,
-  font = "display",
-  highlight = [],
-  highlightColor = C.red,
-  align = "center",
-  lineHeight = 1.02,
-}) => {
+}> = ({ text, start, size = 130, color = C.white, stagger = 4, highlight = [], highlightColor = C.yellow, lineHeight = 1.25 }) => {
   const f = useCurrentFrame();
   const lines = text.split("\n");
   let idx = 0;
   return (
-    <div
-      style={{
-        fontFamily: font === "display" ? FONT_DISPLAY : FONT_SANS,
-        fontWeight: font === "display" ? 400 : 800,
-        fontSize: size,
-        lineHeight,
-        color,
-        textAlign: align,
-        textTransform: font === "display" ? "uppercase" : "none",
-        letterSpacing: font === "display" ? 1 : -1,
-      }}
-    >
+    <div style={{ fontFamily: FONT_AR, fontWeight: 900, fontSize: size, lineHeight, color, textAlign: "center", direction: "rtl" }}>
       {lines.map((line, li) => (
-        <div key={li} style={{ display: "flex", justifyContent: align === "center" ? "center" : "flex-start", flexWrap: "wrap", gap: size * 0.22 }}>
+        <div key={li} style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: size * 0.25 }}>
           {line.split(" ").map((w, wi) => {
             const i = idx++;
             const p = ease(f, [start + i * stagger, start + i * stagger + 14], [0, 1]);
-            const hl = highlight.includes(w.replace(/[?!.,]/g, ""));
+            const hl = highlight.includes(w.replace(/[?!.,؟]/g, ""));
             return (
-              <span key={wi} style={{ display: "inline-block", overflow: "hidden", paddingBottom: size * 0.06 }}>
+              <span key={wi} style={{ display: "inline-block", overflow: "hidden", padding: `0 ${size * 0.04}px` }}>
                 <span
                   style={{
                     display: "inline-block",
-                    transform: `translateY(${(1 - p) * 110}%) rotate(${(1 - p) * 6}deg)`,
+                    transform: `translateY(${(1 - p) * 110}%)`,
                     color: hl ? highlightColor : color,
+                    textShadow: "0 8px 30px rgba(0,0,0,0.35)",
                   }}
                 >
                   {w}
@@ -129,14 +167,14 @@ export const Sticker: React.FC<{
         transform: `scale(${s}) rotate(${rotate + (1 - s) * -12}deg)`,
         background: bg,
         color,
-        fontFamily: FONT_DISPLAY,
+        fontFamily: FONT_AR,
+        fontWeight: 900,
         fontSize: size,
-        padding: `${size * 0.12}px ${size * 0.38}px ${size * 0.08}px`,
-        border: `8px solid ${C.ink}`,
-        borderRadius: 22,
-        boxShadow: `12px 12px 0 ${C.ink}`,
-        textTransform: "uppercase",
-        letterSpacing: 2,
+        lineHeight: 1.35,
+        direction: "rtl",
+        padding: `${size * 0.04}px ${size * 0.45}px ${size * 0.1}px`,
+        borderRadius: 26,
+        boxShadow: `0 0 0 6px rgba(255,255,255,0.9), 14px 16px 0 6px ${C.blue}`,
         position: "relative",
         overflow: "hidden",
         whiteSpace: "nowrap",
@@ -162,7 +200,7 @@ export const Sticker: React.FC<{
 export const Pill: React.FC<{ text: string; start: number; bg?: string; color?: string; size?: number; icon?: React.ReactNode }> = ({
   text,
   start,
-  bg = C.ink,
+  bg = "rgba(255,255,255,0.12)",
   color = C.white,
   size = 44,
   icon,
@@ -179,10 +217,12 @@ export const Pill: React.FC<{ text: string; start: number; bg?: string; color?: 
         opacity: Math.min(1, s * 2),
         background: bg,
         color,
-        fontFamily: FONT_SANS,
-        fontWeight: 700,
+        fontFamily: FONT_AR,
+        fontWeight: 800,
         fontSize: size,
-        padding: `${size * 0.36}px ${size * 0.7}px`,
+        lineHeight: 1.3,
+        direction: "rtl",
+        padding: `${size * 0.22}px ${size * 0.7}px ${size * 0.3}px`,
         borderRadius: 999,
         whiteSpace: "nowrap",
       }}
