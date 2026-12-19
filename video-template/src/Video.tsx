@@ -20,6 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
+  entree?: "coupe" | "zoom" | "cadre"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -46,7 +47,7 @@ export type Contenu = {
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
   annotations?: Annotation[];
   son?: { voix?: string; musique?: string; volumeMusique?: number; sonDesRushs?: boolean };
-  fin: { duree: number; marque: string; site?: string; logo?: string };
+  fin: { duree: number; marque: string; site?: string; logo?: string }; // logo : image (le site n'est alors pas réécrit)
 };
 
 // ============ Réglages communs ============
@@ -107,9 +108,9 @@ const Titre: React.FC<{ c: Contenu }> = ({ c }) => {
             style={{
               ...commun,
               fontFamily: "Lilita One",
-              fontSize: 60 * u,
-              color: "#FFF8B0",
-              WebkitTextStroke: `${5 * u}px #2A2200`,
+              fontSize: 76 * u,
+              color: "#FFF27A",
+              WebkitTextStroke: `${8 * u}px #2A2200`,
               paintOrder: "stroke fill",
               textShadow: `0 0 ${10 * u}px ${JAUNE}, 0 0 ${18 * u}px ${JAUNE}AA`,
             }}
@@ -295,7 +296,20 @@ const Fin: React.FC<{ c: Contenu }> = ({ c }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", alignItems: "center", justifyContent: "center", gap: 14 * u }}>
       {c.fin.logo ? (
-        <Img src={staticFile(c.fin.logo)} style={{ width: 300 * u, transform: `scale(${p})` }} />
+        <div style={{ position: "relative", width: 480 * u, transform: `scale(${0.7 + 0.3 * p})`, opacity: Math.min(1, p * 1.4), overflow: "hidden" }}>
+          <Img src={staticFile(c.fin.logo)} style={{ width: "100%", display: "block" }} />
+          {/* reflet lumineux qui balaie le logo */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              width: "35%",
+              left: `${interpolate(frame, [12, 34], [-50, 130], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}%`,
+              background: "linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent)",
+            }}
+          />
+        </div>
       ) : (
         <div
           style={{
@@ -314,9 +328,48 @@ const Fin: React.FC<{ c: Contenu }> = ({ c }) => {
           <span style={{ position: "absolute", top: -14 * u, right: -22 * u, fontSize: 20 * u }}>®</span>
         </div>
       )}
-      {c.fin.site ? (
+      {c.fin.site && !c.fin.logo ? (
         <div style={{ color: "#fff", fontFamily: "Poppins", fontWeight: 600, fontSize: 24 * u, opacity: site }}>{c.fin.site}</div>
       ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// ============ Rushs et transitions ============
+
+const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const u = useU();
+  const entree = r.entree ?? "zoom";
+  const pousse = interpolate(frame, [0, durationInFrames], [1, 1.05]); // léger travelling avant continu
+  const zoom = entree === "zoom" ? interpolate(frame, [0, 7], [1.18, 1], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) }) : 1;
+  const flou = entree === "zoom" ? interpolate(frame, [0, 6], [14, 0], { extrapolateRight: "clamp" }) : 0;
+  const flash = entree === "zoom" ? interpolate(frame, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) : 0;
+  // Cadre incliné : le plan arrive dans un cadre blanc penché qui s'agrandit jusqu'au plein écran.
+  const c = entree === "cadre" ? interpolate(frame, [0, 16], [0, 1], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) }) : 1;
+  const echelle = 0.62 + 0.38 * c;
+  const angle = -7 * (1 - c);
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#111" }}>
+      <AbsoluteFill
+        style={{
+          transform: `scale(${echelle}) rotate(${angle}deg)`,
+          border: c < 1 ? `${8 * u * (1 - c) + 2 * u}px solid #fff` : undefined,
+          overflow: "hidden",
+          boxShadow: c < 1 ? "0 20px 60px rgba(0,0,0,0.6)" : undefined,
+        }}
+      >
+        <AbsoluteFill style={{ transform: `scale(${pousse * zoom})`, filter: flou ? `blur(${flou * u}px)` : undefined }}>
+          <OffthreadVideo
+            src={staticFile(r.fichier)}
+            startFrom={s(r.debut ?? 0)}
+            muted={!son}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </AbsoluteFill>
+      </AbsoluteFill>
+      {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#fff", opacity: flash }} /> : null}
     </AbsoluteFill>
   );
 };
@@ -337,12 +390,7 @@ export const Video: React.FC<Contenu> = (c) => {
         tRush += s(r.duree);
         return (
           <Sequence key={`r${i}`} from={from} durationInFrames={s(r.duree)}>
-            <OffthreadVideo
-              src={staticFile(r.fichier)}
-              startFrom={s(r.debut ?? 0)}
-              muted={!c.son?.sonDesRushs}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
+            <RushVue r={r} son={!!c.son?.sonDesRushs} />
           </Sequence>
         );
       })}

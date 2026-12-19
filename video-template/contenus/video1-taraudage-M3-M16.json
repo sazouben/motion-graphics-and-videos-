@@ -1,0 +1,138 @@
+{
+  "style": "encadre",
+  "titre": {
+    "lignes": [
+      "Tap Small.",
+      "Tap Big."
+    ],
+    "duree": 6.5
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/taraudage-M3.mp4",
+      "debut": 2.0,
+      "duree": 4.0,
+      "entree": "cadre"
+    },
+    {
+      "fichier": "rushs/taraudage-M3.mp4",
+      "debut": 13.5,
+      "duree": 3.5,
+      "entree": "zoom"
+    },
+    {
+      "fichier": "rushs/taraudage-M3.mp4",
+      "debut": 21.0,
+      "duree": 5.0,
+      "entree": "zoom"
+    },
+    {
+      "fichier": "rushs/taraudage-M14.mp4",
+      "debut": 0.8,
+      "duree": 2.2,
+      "entree": "zoom"
+    },
+    {
+      "fichier": "rushs/taraudage-M14.mp4",
+      "debut": 9.0,
+      "duree": 4.0,
+      "entree": "zoom"
+    },
+    {
+      "fichier": "rushs/taraudage-M16.mp4",
+      "debut": 1.0,
+      "duree": 3.0,
+      "entree": "zoom"
+    },
+    {
+      "fichier": "rushs/taraudage-M16.mp4",
+      "debut": 10.0,
+      "duree": 5.0,
+      "entree": "zoom"
+    },
+    {
+      "fichier": "rushs/taraudage-M16.mp4",
+      "debut": 18.3,
+      "duree": 3.6,
+      "entree": "zoom"
+    }
+  ],
+  "debutSousTitres": 0.3,
+  "sousTitres": [
+    {
+      "texte": "When it comes to tapping threads in metal,",
+      "duree": 3.5
+    },
+    {
+      "texte": "a secure grip makes all the difference.",
+      "duree": 2.7
+    },
+    {
+      "texte": "The FODBITS drill chuck holds everything",
+      "duree": 2.8
+    },
+    {
+      "texte": "from a fine M3 tap",
+      "duree": 3.0
+    },
+    {
+      "texte": "all the way up to M16,",
+      "duree": 2.2
+    },
+    {
+      "texte": "a wider range than any standard drill chuck.",
+      "duree": 3.2
+    },
+    {
+      "texte": "It locks the tap in place with virtually no tool slippage,",
+      "duree": 3.0
+    },
+    {
+      "texte": "for steady, controlled tapping, thread after thread.",
+      "duree": 3.0
+    },
+    {
+      "texte": "Easy to tighten, easy to release,",
+      "duree": 3.0
+    },
+    {
+      "texte": "built for a long service life.",
+      "duree": 2.2
+    },
+    {
+      "texte": "FODBITS. Lock in tight and get to work.",
+      "duree": 2.4
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "M3",
+      "debut": 9.0,
+      "duree": 3.2,
+      "x": 50,
+      "y": 51,
+      "fleche": "bas-droite"
+    },
+    {
+      "texte": "M14",
+      "debut": 14.9,
+      "duree": 3.5,
+      "x": 50,
+      "y": 50,
+      "fleche": "bas-droite"
+    },
+    {
+      "texte": "M16",
+      "debut": 22.2,
+      "duree": 4.0,
+      "x": 63,
+      "y": 46,
+      "fleche": "bas-gauche"
+    }
+  ],
+  "fin": {
+    "duree": 3,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png"
+  }
+}
