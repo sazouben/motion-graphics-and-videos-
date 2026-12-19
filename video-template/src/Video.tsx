@@ -342,7 +342,7 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
   const { durationInFrames } = useVideoConfig();
   const u = useU();
   const entree = r.entree ?? "zoom";
-  const pousse = interpolate(frame, [0, durationInFrames], [1, 1.05]); // léger travelling avant continu
+  const pousse = interpolate(frame, [0, durationInFrames], [1, 1.03]); // très léger travelling avant continu
   const zoom = entree === "zoom" ? interpolate(frame, [0, 7], [1.18, 1], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) }) : 1;
   const flou = entree === "zoom" ? interpolate(frame, [0, 6], [14, 0], { extrapolateRight: "clamp" }) : 0;
   const flash = entree === "zoom" ? interpolate(frame, [0, 5], [0.55, 0], { extrapolateRight: "clamp" }) : 0;
