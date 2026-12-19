@@ -20,7 +20,8 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse";
+  vitesse?: number; // 1 = normal, 2 = deux fois plus vite (la durée reste celle de la vidéo finale) // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -48,7 +49,7 @@ export type Contenu = {
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
   annotations?: Annotation[];
   son?: { voix?: string; debutVoix?: number; musique?: string; volumeMusique?: number; volumeMusiqueFin?: number; sonDesRushs?: boolean }; // musique plus forte sur le carton de fin
-  fin: { duree: number; marque: string; site?: string; logo?: string; reflet?: boolean }; // reflet : éclat lumineux juste avant le carton // logo : image (le site n'est alors pas réécrit)
+  fin: { duree: number; marque: string; site?: string; logo?: string; reflet?: boolean; sousTitres?: boolean }; // sousTitres : les sous-titres continuent sur le carton // reflet : éclat lumineux juste avant le carton // logo : image (le site n'est alors pas réécrit)
 };
 
 // ============ Réglages communs ============
@@ -421,19 +422,27 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
   const echelle = 0.62 + 0.38 * c;
   const angle = -7 * (1 - c);
   const video = (
-    <OffthreadVideo src={staticFile(r.fichier)} startFrom={s(r.debut ?? 0)} muted={!son} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    <OffthreadVideo
+      src={staticFile(r.fichier)}
+      startFrom={s(r.debut ?? 0)}
+      playbackRate={r.vitesse ?? 1}
+      muted={!son}
+      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+    />
   );
   if (entree === "carrousel") {
-    // Ouverture façon référence : fond flou en noir et blanc, vignettes cadrées de blanc qui défilent, puis zoom plein écran.
-    const g = interpolate(frame, [14, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
-    const defile = interpolate(frame, [0, 22], [0, -0.55], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 2) });
-    const e = 0.56 + 0.44 * g;
-    const principale = (
+    // Ouverture façon référence : trois vignettes cadrées de blanc défilent sur un fond flou noir et blanc,
+    // puis celle du milieu s'agrandit jusqu'au plein écran.
+    const g = interpolate(frame, [16, 32], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+    const decalage = interpolate(frame, [0, 18], [0.62, 0], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 2) });
+    const vignette = (dx: number, centre: boolean) => (
       <AbsoluteFill
+        key={dx}
         style={{
-          transform: `translateX(${defile * 100 * (1 - g)}%) scale(${e})`,
-          border: g < 1 ? `${6 * u * (1 - g)}px solid #fff` : undefined,
+          transform: `translateX(${(dx + decalage) * 100}%) scale(${centre ? 0.56 + 0.44 * g : 0.56})`,
+          border: g < 1 ? `${6 * u * (centre ? 1 - g : 1)}px solid #fff` : undefined,
           overflow: "hidden",
+          opacity: centre ? 1 : 1 - g,
         }}
       >
         <AbsoluteFill style={{ transform: `scale(${pousse})` }}>{video}</AbsoluteFill>
@@ -442,14 +451,9 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
     return (
       <AbsoluteFill style={{ backgroundColor: "#111" }}>
         <AbsoluteFill style={{ filter: `grayscale(1) blur(${6 * u}px)`, opacity: 1 - g, transform: "scale(1.1)" }}>{video}</AbsoluteFill>
-        {[0.62, 1.24].map((dx, k) =>
-          g < 1 ? (
-            <AbsoluteFill key={`v${k}`} style={{ transform: `translateX(${(dx + defile) * 100}%) scale(0.56)`, border: `${6 * u}px solid #fff`, overflow: "hidden", opacity: 1 - g }}>
-              {video}
-            </AbsoluteFill>
-          ) : null,
-        )}
-        {principale}
+        {g < 1 ? vignette(-0.62, false) : null}
+        {g < 1 ? vignette(0.62, false) : null}
+        {vignette(0, true)}
       </AbsoluteFill>
     );
   }
@@ -527,6 +531,10 @@ export const Video: React.FC<Contenu> = (c) => {
         );
       })}
 
+      <Sequence from={finDebut}>
+        <Fin c={c} />
+      </Sequence>
+
       <Sequence durationInFrames={Math.min(s(c.titre.duree), finDebut)}>
         <Titre c={c} />
       </Sequence>
@@ -534,9 +542,10 @@ export const Video: React.FC<Contenu> = (c) => {
       {c.sousTitres.map((st, i) => {
         const from = tSt;
         tSt += s(st.duree);
-        if (from >= finDebut) return null;
+        const limite = c.fin.sousTitres ? durationInFrames : finDebut;
+        if (from >= limite) return null;
         return (
-          <Sequence key={`s${i}`} from={from} durationInFrames={Math.min(s(st.duree), finDebut - from)}>
+          <Sequence key={`s${i}`} from={from} durationInFrames={Math.min(s(st.duree), limite - from)}>
             {c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
           </Sequence>
         );
@@ -548,9 +557,6 @@ export const Video: React.FC<Contenu> = (c) => {
         </Sequence>
       ))}
 
-      <Sequence from={finDebut}>
-        <Fin c={c} />
-      </Sequence>
 
       {c.fin.reflet ? (
         <Sequence from={finDebut - 9} durationInFrames={16}>

@@ -11,8 +11,15 @@
     {
       "fichier": "rushs/percage-26mm.mp4",
       "debut": 0.0,
-      "duree": 35.44,
+      "duree": 8.0,
       "entree": "carrousel"
+    },
+    {
+      "fichier": "rushs/percage-26mm.mp4",
+      "debut": 8.0,
+      "duree": 25.21,
+      "entree": "coupe",
+      "vitesse": 2.62
     }
   ],
   "debutSousTitres": 0.5,
@@ -65,14 +72,14 @@
     {
       "texte": "Distributors, contact us at fodbits.com.",
       "motCle": "fodbits.com.",
-      "duree": 2.0
+      "duree": 2.8
     }
   ],
   "annotations": [
     {
       "texte": "φ26mm",
-      "debut": 10.3,
-      "duree": 3.8,
+      "debut": 9.0,
+      "duree": 3.0,
       "x": 64,
       "y": 35,
       "cible": {
@@ -89,9 +96,10 @@
     "volumeMusiqueFin": 0.55
   },
   "fin": {
-    "duree": 3.6,
+    "duree": 5.47,
     "marque": "FODBITS",
     "logo": "fin/fodbits-logo.png",
-    "reflet": true
+    "reflet": true,
+    "sousTitres": true
   }
 }
