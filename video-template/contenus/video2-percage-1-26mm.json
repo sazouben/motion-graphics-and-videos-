@@ -100,5 +100,6 @@
     "logo": "fin/fodbits-logo.png",
     "reflet": true,
     "sousTitres": true
-  }
+  },
+  "fondSousTitres": true
 }

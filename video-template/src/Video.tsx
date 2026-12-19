@@ -46,6 +46,7 @@ export type Contenu = {
   rushs: Rush[]; // mis bout à bout, dans l'ordre
   sousTitres: SousTitre[];
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
+  fondSousTitres?: boolean; // gabarit karaoké : bandeau sombre derrière les sous-titres pour qu'ils se lisent sur tous les fonds
   annotations?: Annotation[];
   son?: { voix?: string; debutVoix?: number; musique?: string; volumeMusique?: number; volumeMusiqueFin?: number; sonDesRushs?: boolean }; // musique plus forte sur le carton de fin
   fin: { duree: number; marque: string; site?: string; logo?: string; reflet?: boolean; sousTitres?: boolean }; // sousTitres : les sous-titres continuent sur le carton // reflet : éclat lumineux juste avant le carton // logo : image (le site n'est alors pas réécrit)
@@ -126,14 +127,31 @@ const Titre: React.FC<{ c: Contenu }> = ({ c }) => {
 
 // ============ Sous-titres ============
 
-const SousTitreKaraoke: React.FC<{ st: SousTitre; marque: string }> = ({ st, marque }) => {
+const SousTitreKaraoke: React.FC<{ st: SousTitre; marque: string; fond?: boolean }> = ({ st, marque, fond }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const u = useU();
   const cle = nettoie(st.motCle ?? "");
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 175 * u }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", maxWidth: 600 * u, gap: `0 ${10 * u}px` }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          alignItems: "baseline",
+          maxWidth: 600 * u,
+          gap: `0 ${10 * u}px`,
+          ...(fond
+            ? {
+                background: "rgba(0,0,0,0.62)",
+                borderRadius: 14 * u,
+                padding: `${6 * u}px ${18 * u}px ${10 * u}px`,
+                opacity: Math.min(1, frame / 4),
+              }
+            : {}),
+        }}
+      >
         {st.texte.split(" ").map((mot, i) => {
           const estCle = cle !== "" && nettoie(mot) === cle;
           const estMarque = nettoie(mot) === nettoie(marque);
@@ -544,7 +562,7 @@ export const Video: React.FC<Contenu> = (c) => {
         if (from >= limite) return null;
         return (
           <Sequence key={`s${i}`} from={from} durationInFrames={Math.min(s(st.duree), limite - from)}>
-            {c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
+            {c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} fond={c.fondSousTitres} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
           </Sequence>
         );
       })}
