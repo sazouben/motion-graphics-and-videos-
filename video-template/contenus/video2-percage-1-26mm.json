@@ -11,74 +11,74 @@
     {
       "fichier": "rushs/percage-1mm.mp4",
       "debut": 15.0,
-      "duree": 6.5,
+      "duree": 4.0,
       "entree": "carrousel"
     },
     {
       "fichier": "rushs/percage-26mm.mp4",
       "debut": 9.0,
-      "duree": 27.5,
+      "duree": 33.94,
       "entree": "glisse"
     }
   ],
-  "debutSousTitres": 6.7,
+  "debutSousTitres": 3.0,
   "sousTitres": [
     {
       "texte": "Drilling a 26 mm hole in metal takes serious grip.",
-      "duree": 3.2,
-      "motCle": "grip."
+      "motCle": "grip.",
+      "duree": 5.03
     },
     {
       "texte": "The FODBITS drill chuck is designed for demanding drilling jobs,",
-      "duree": 3.4,
-      "motCle": "demanding"
+      "motCle": "demanding",
+      "duree": 4.48
     },
     {
       "texte": "delivering strong, reliable clamping force",
-      "duree": 2.8,
-      "motCle": "clamping"
+      "motCle": "clamping",
+      "duree": 2.39
     },
     {
       "texte": "that keeps the bit firmly in place,",
-      "duree": 2.6,
-      "motCle": "firmly"
+      "motCle": "firmly",
+      "duree": 3.42
     },
     {
       "texte": "with virtually no tool slippage, even under heavy load.",
-      "duree": 3.4,
-      "motCle": "slippage,"
+      "motCle": "slippage,",
+      "duree": 5.21
     },
     {
       "texte": "It offers a wider working range than a standard drill chuck,",
-      "duree": 3.4,
-      "motCle": "wider"
+      "motCle": "wider",
+      "duree": 4.3
     },
     {
       "texte": "and it stays easy to operate.",
-      "duree": 2.4,
-      "motCle": "easy"
+      "motCle": "easy",
+      "duree": 2.93
     },
     {
       "texte": "Tighter grip, steadier drilling, longer service life.",
-      "duree": 3.0,
-      "motCle": "steadier"
+      "motCle": "steadier",
+      "duree": 4.95
     },
     {
       "texte": "FODBITS. Lock in tight and get to work.",
-      "duree": 2.8,
-      "motCle": "FODBITS."
+      "motCle": "FODBITS.",
+      "duree": 2.23
     },
     {
       "texte": "Distributors, contact us at fodbits.com.",
-      "duree": 2.0,
-      "motCle": "fodbits.com."
+      "motCle": "fodbits.com.",
+      "duree": 2.0
     }
   ],
   "annotations": [
     {
       "texte": "φ1mm",
-      "debut": 1.4,
-      "duree": 4.6,
+      "debut": 0.9,
+      "duree": 3.0,
       "x": 64,
       "y": 39,
       "cible": {
@@ -88,8 +88,8 @@
     },
     {
       "texte": "φ26mm",
-      "debut": 6.9,
-      "duree": 4.0,
+      "debut": 6.3,
+      "duree": 3.6,
       "x": 64,
       "y": 35,
       "cible": {
@@ -99,12 +99,14 @@
     }
   ],
   "son": {
+    "voix": "voix/video2-voix.mp3",
+    "debutVoix": 3.0,
     "musique": "voix/musique-atelier-2.mp3",
-    "volumeMusique": 0.5,
-    "volumeMusiqueFin": 0.6
+    "volumeMusique": 0.16,
+    "volumeMusiqueFin": 0.55
   },
   "fin": {
-    "duree": 3,
+    "duree": 3.6,
     "marque": "FODBITS",
     "logo": "fin/fodbits-logo.png",
     "reflet": true

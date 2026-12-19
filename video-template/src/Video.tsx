@@ -47,7 +47,7 @@ export type Contenu = {
   sousTitres: SousTitre[];
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
   annotations?: Annotation[];
-  son?: { voix?: string; musique?: string; volumeMusique?: number; volumeMusiqueFin?: number; sonDesRushs?: boolean }; // musique plus forte sur le carton de fin
+  son?: { voix?: string; debutVoix?: number; musique?: string; volumeMusique?: number; volumeMusiqueFin?: number; sonDesRushs?: boolean }; // musique plus forte sur le carton de fin
   fin: { duree: number; marque: string; site?: string; logo?: string; reflet?: boolean }; // reflet : éclat lumineux juste avant le carton // logo : image (le site n'est alors pas réécrit)
 };
 
@@ -558,7 +558,11 @@ export const Video: React.FC<Contenu> = (c) => {
         </Sequence>
       ) : null}
 
-      {c.son?.voix ? <Audio src={staticFile(c.son.voix)} /> : null}
+      {c.son?.voix ? (
+        <Sequence from={s(c.son.debutVoix ?? 0)}>
+          <Audio src={staticFile(c.son.voix)} />
+        </Sequence>
+      ) : null}
       {c.son?.musique ? (
         <Audio
           src={staticFile(c.son.musique)}
