@@ -1,0 +1,100 @@
+{
+  "style": "encadre",
+  "titre": {
+    "lignes": [
+      "Small Bit.",
+      "Big Hole."
+    ],
+    "duree": 7.0
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/percage-1mm.mp4",
+      "debut": 15.0,
+      "duree": 6.5,
+      "entree": "cadre"
+    },
+    {
+      "fichier": "rushs/percage-26mm.mp4",
+      "debut": 9.0,
+      "duree": 27.5,
+      "entree": "coupe"
+    }
+  ],
+  "debutSousTitres": 6.7,
+  "sousTitres": [
+    {
+      "texte": "Drilling a 26 mm hole in metal takes serious grip.",
+      "duree": 3.2
+    },
+    {
+      "texte": "The FODBITS drill chuck is designed for demanding drilling jobs,",
+      "duree": 3.4
+    },
+    {
+      "texte": "delivering strong, reliable clamping force",
+      "duree": 2.8
+    },
+    {
+      "texte": "that keeps the bit firmly in place,",
+      "duree": 2.6
+    },
+    {
+      "texte": "with virtually no tool slippage, even under heavy load.",
+      "duree": 3.4
+    },
+    {
+      "texte": "It offers a wider working range than a standard drill chuck,",
+      "duree": 3.4
+    },
+    {
+      "texte": "and it stays easy to operate.",
+      "duree": 2.4
+    },
+    {
+      "texte": "Tighter grip, steadier drilling, longer service life.",
+      "duree": 3.0
+    },
+    {
+      "texte": "FODBITS. Lock in tight and get to work.",
+      "duree": 2.8
+    },
+    {
+      "texte": "Distributors, contact us at fodbits.com.",
+      "duree": 2.0
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "φ1mm",
+      "debut": 1.0,
+      "duree": 4.5,
+      "x": 30,
+      "y": 40,
+      "fleche": "bas-droite",
+      "cercle": {
+        "x": 40,
+        "y": 47,
+        "taille": 45
+      }
+    },
+    {
+      "texte": "φ26mm",
+      "debut": 7.0,
+      "duree": 4.0,
+      "x": 19,
+      "y": 34,
+      "fleche": "bas-droite"
+    }
+  ],
+  "son": {
+    "musique": "voix/musique-atelier.mp3",
+    "volumeMusique": 0.5,
+    "volumeMusiqueFin": 0.6
+  },
+  "fin": {
+    "duree": 3,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png"
+  }
+}

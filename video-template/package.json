@@ -8,7 +8,8 @@
     "render": "remotion render Video out/video.mp4 --props=contenus/mandrin-13mm.json",
     "render:13": "remotion render Video out/mandrin-13mm.mp4 --props=contenus/mandrin-13mm.json",
     "render:16": "remotion render Video out/mandrin-16mm.mp4 --props=contenus/mandrin-16mm.json",
-    "render:video1": "remotion render Video out/video1-taraudage-M3-M16.mp4 --props=contenus/video1-taraudage-M3-M16.json"
+    "render:video1": "remotion render Video out/video1-taraudage-M3-M16.mp4 --props=contenus/video1-taraudage-M3-M16.json",
+    "render:video2": "remotion render Video out/video2-percage-1-26mm.mp4 --props=contenus/video2-percage-1-26mm.json"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
