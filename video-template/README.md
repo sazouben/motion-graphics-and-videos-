@@ -35,3 +35,11 @@ Pour régler les positions et les timings en direct : `npm run studio`.
 
 Remotion télécharge son propre Chrome au premier rendu. Si c'est bloqué :
 `REMOTION_CHROME=/chemin/vers/chrome npm run render:13`
+
+## Accélérer un passage
+
+Préparer le passage accéléré avec ffmpeg (plus fiable que la vitesse dans Remotion), puis l'utiliser comme un rush normal :
+
+```bash
+ffmpeg -ss 8 -to 76.3 -i public/rushs/percage-26mm.mp4 -an -vf "setpts=PTS/2.71,fps=30" public/rushs/percage-26mm-accelere.mp4
+```

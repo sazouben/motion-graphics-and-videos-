@@ -15,11 +15,10 @@
       "entree": "carrousel"
     },
     {
-      "fichier": "rushs/percage-26mm.mp4",
-      "debut": 8.0,
+      "fichier": "rushs/percage-26mm-accelere.mp4",
+      "debut": 0.0,
       "duree": 25.21,
-      "entree": "coupe",
-      "vitesse": 2.62
+      "entree": "coupe"
     }
   ],
   "debutSousTitres": 0.5,

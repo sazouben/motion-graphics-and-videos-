@@ -20,8 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse";
-  vitesse?: number; // 1 = normal, 2 = deux fois plus vite (la durée reste celle de la vidéo finale) // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -425,7 +424,6 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
     <OffthreadVideo
       src={staticFile(r.fichier)}
       startFrom={s(r.debut ?? 0)}
-      playbackRate={r.vitesse ?? 1}
       muted={!son}
       style={{ width: "100%", height: "100%", objectFit: "cover" }}
     />
