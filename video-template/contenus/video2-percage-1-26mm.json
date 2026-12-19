@@ -26,52 +26,47 @@
     {
       "texte": "Drilling a 26 mm hole in metal takes serious grip.",
       "motCle": "grip.",
-      "duree": 5.03
+      "duree": 4.71
     },
     {
       "texte": "The FODBITS drill chuck is designed for demanding drilling jobs,",
       "motCle": "demanding",
-      "duree": 4.48
+      "duree": 3.96
     },
     {
       "texte": "delivering strong, reliable clamping force",
       "motCle": "clamping",
-      "duree": 2.39
+      "duree": 2.03
     },
     {
       "texte": "that keeps the bit firmly in place,",
       "motCle": "firmly",
-      "duree": 3.42
+      "duree": 3.08
     },
     {
       "texte": "with virtually no tool slippage, even under heavy load.",
       "motCle": "slippage,",
-      "duree": 5.21
+      "duree": 3.83
     },
     {
       "texte": "It offers a wider working range than a standard drill chuck,",
       "motCle": "wider",
-      "duree": 4.3
+      "duree": 3.38
     },
     {
       "texte": "and it stays easy to operate.",
       "motCle": "easy",
-      "duree": 2.93
+      "duree": 2.45
     },
     {
       "texte": "Tighter grip, steadier drilling, longer service life.",
       "motCle": "steadier",
-      "duree": 4.95
+      "duree": 4.2
     },
     {
       "texte": "FODBITS. Lock in tight and get to work.",
       "motCle": "FODBITS.",
-      "duree": 2.23
-    },
-    {
-      "texte": "Distributors, contact us at fodbits.com.",
-      "motCle": "fodbits.com.",
-      "duree": 2.8
+      "duree": 3.51
     }
   ],
   "annotations": [
@@ -88,7 +83,7 @@
     }
   ],
   "son": {
-    "voix": "voix/video2-voix.mp3",
+    "voix": "voix/video2-voix-v2.mp3",
     "debutVoix": 0.5,
     "musique": "voix/musique-atelier-2.mp3",
     "volumeMusique": 0.16,
