@@ -1,0 +1,117 @@
+{
+  "style": "karaoke",
+  "titre": {
+    "lignes": [
+      "1–13mm Range",
+      "Easy to Operate"
+    ],
+    "duree": 7
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/13mm-01.mp4",
+      "debut": 0,
+      "duree": 5
+    },
+    {
+      "fichier": "rushs/13mm-02.mp4",
+      "debut": 0,
+      "duree": 5
+    },
+    {
+      "fichier": "rushs/13mm-03.mp4",
+      "debut": 0,
+      "duree": 5
+    },
+    {
+      "fichier": "rushs/13mm-04.mp4",
+      "debut": 0,
+      "duree": 5
+    },
+    {
+      "fichier": "rushs/13mm-05.mp4",
+      "debut": 0,
+      "duree": 5
+    }
+  ],
+  "debutSousTitres": 0.3,
+  "sousTitres": [
+    {
+      "texte": "One chuck from 1 to 13 mm",
+      "duree": 2.4,
+      "motCle": "13"
+    },
+    {
+      "texte": "a wider range than any standard chuck",
+      "duree": 2.6,
+      "motCle": "wider"
+    },
+    {
+      "texte": "The FODBITS drill chuck",
+      "duree": 2.2,
+      "motCle": "FODBITS"
+    },
+    {
+      "texte": "locks the bit in tight",
+      "duree": 2.2,
+      "motCle": "tight"
+    },
+    {
+      "texte": "for drilling",
+      "duree": 1.8,
+      "motCle": "drilling"
+    },
+    {
+      "texte": "and tapping",
+      "duree": 1.8,
+      "motCle": "tapping"
+    },
+    {
+      "texte": "with virtually no tool slippage",
+      "duree": 2.6,
+      "motCle": "slippage"
+    },
+    {
+      "texte": "easy to tighten and release",
+      "duree": 2.4,
+      "motCle": "easy"
+    },
+    {
+      "texte": "built for a long service life",
+      "duree": 2.4,
+      "motCle": "long"
+    },
+    {
+      "texte": "FODBITS — lock in, get to work",
+      "duree": 2.6,
+      "motCle": "work"
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "φ1mm",
+      "debut": 1,
+      "duree": 2.5,
+      "x": 28,
+      "y": 44,
+      "fleche": "bas-droite"
+    },
+    {
+      "texte": "φ13mm",
+      "debut": 8,
+      "duree": 3,
+      "x": 24,
+      "y": 55,
+      "fleche": "bas-droite"
+    }
+  ],
+  "son": {
+    "volumeMusique": 0.25,
+    "sonDesRushs": false
+  },
+  "fin": {
+    "duree": 2.5,
+    "marque": "FODBITS",
+    "site": "www.fodbits.com"
+  }
+}
