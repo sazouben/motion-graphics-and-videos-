@@ -88,6 +88,9 @@
     "logo": "fin/fodbits-logo.png"
   },
   "son": {
-    "voix": "voix/video1-voix-sans-cta.mp3"
+    "voix": "voix/video1-voix-sans-cta.mp3",
+    "musique": "voix/musique-atelier.mp3",
+    "volumeMusique": 0.16,
+    "volumeMusiqueFin": 0.55
   }
 }
