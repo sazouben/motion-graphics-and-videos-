@@ -1,2 +1,4 @@
 node_modules/
 out/
+# rushs de test générés localement
+public/rushs/
