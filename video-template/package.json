@@ -1,0 +1,23 @@
+{
+  "name": "video-template",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gabarit de vidéo motion graphics réutilisable : modifie contenu.json, lance le rendu.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Video out/video.mp4",
+    "render:carre": "remotion render VideoCarre out/video-carre.mp4",
+    "render:paysage": "remotion render VideoPaysage out/video-paysage.mp4",
+    "apercu": "remotion still Video out/apercu.png --frame=60"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "couleurs": {
+    "fond": "#0F0F14",
+    "texte": "#FFFFFF",
+    "accent": "#FF4D6D"
+  },
+  "police": "Helvetica Neue, Arial, sans-serif",
+  "logo": "logo.svg",
+  "dureeParScene": 2.5,
+  "intro": {
+    "titre": "Ta marque",
+    "sousTitre": "Le slogan en une ligne"
+  },
+  "scenes": [
+    { "texte": "Premier message court", "motCle": "court" },
+    { "texte": "Deuxième idée qui accroche", "motCle": "accroche" },
+    { "texte": "Troisième point, et c'est tout", "motCle": "tout" }
+  ],
+  "fin": {
+    "texte": "Essaie maintenant",
+    "bouton": "tonsite.com"
+  }
+}
