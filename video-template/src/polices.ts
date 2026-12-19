@@ -7,6 +7,9 @@ const polices = [
   { nom: "Poppins", fichier: "polices/Poppins-ExtraBoldItalic.ttf", poids: "800", style: "italic" },
   { nom: "Lilita One", fichier: "polices/LilitaOne-Regular.ttf", poids: "400", style: "normal" },
   { nom: "Oswald", fichier: "polices/Oswald.ttf", poids: "200 700", style: "normal" },
+  { nom: "Barlow Condensed", fichier: "polices/BarlowCondensed-ExtraBold.ttf", poids: "800", style: "normal" },
+  { nom: "Barlow Condensed", fichier: "polices/BarlowCondensed-SemiBoldItalic.ttf", poids: "600", style: "italic" },
+  { nom: "Barlow Condensed", fichier: "polices/BarlowCondensed-ExtraBoldItalic.ttf", poids: "800", style: "italic" },
 ];
 
 export const cssPolices = polices

@@ -20,7 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -37,6 +37,7 @@ export type Annotation = {
   y: number; // position du texte, en % de la hauteur (0 = haut)
   fleche?: "bas-droite" | "bas-gauche" | "haut-droite" | "haut-gauche"; // flèche courbe depuis le texte
   cercle?: { x: number; y: number; taille?: number }; // cercle rouge dessiné autour d'un point (en %)
+  cible?: { x: number; y: number }; // point visé (en %) : la flèche part du texte et finit pile dessus
 };
 
 export type Contenu = {
@@ -47,7 +48,7 @@ export type Contenu = {
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
   annotations?: Annotation[];
   son?: { voix?: string; musique?: string; volumeMusique?: number; volumeMusiqueFin?: number; sonDesRushs?: boolean }; // musique plus forte sur le carton de fin
-  fin: { duree: number; marque: string; site?: string; logo?: string }; // logo : image (le site n'est alors pas réécrit)
+  fin: { duree: number; marque: string; site?: string; logo?: string; reflet?: boolean }; // reflet : éclat lumineux juste avant le carton // logo : image (le site n'est alors pas réécrit)
 };
 
 // ============ Réglages communs ============
@@ -125,30 +126,34 @@ const Titre: React.FC<{ c: Contenu }> = ({ c }) => {
 
 // ============ Sous-titres ============
 
-const SousTitreKaraoke: React.FC<{ st: SousTitre }> = ({ st }) => {
+const SousTitreKaraoke: React.FC<{ st: SousTitre; marque: string }> = ({ st, marque }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const u = useU();
   const cle = nettoie(st.motCle ?? "");
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250 * u }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", maxWidth: 560 * u, gap: `0 ${9 * u}px` }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 175 * u }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", maxWidth: 600 * u, gap: `0 ${10 * u}px` }}>
         {st.texte.split(" ").map((mot, i) => {
           const estCle = cle !== "" && nettoie(mot) === cle;
-          const p = spring({ frame: frame - i * 2, fps, config: { damping: 12, stiffness: 200 } });
+          const estMarque = nettoie(mot) === nettoie(marque);
+          const p = spring({ frame: frame - i * 2, fps, config: { damping: 11, stiffness: 220 } });
           return (
             <span
               key={i}
               style={{
                 display: "inline-block",
-                fontFamily: "Oswald",
-                fontWeight: estCle ? 700 : 500,
-                fontSize: (estCle ? 46 : 29) * u,
-                color: estCle ? JAUNE : "#FFFFFF",
-                transform: `skewX(-10deg) scale(${estCle ? 0.7 + 0.3 * p : 1})`,
-                opacity: p,
-                textShadow: `0 ${2 * u}px ${2 * u}px #000, 0 0 ${6 * u}px rgba(0,0,0,0.8)`,
-                lineHeight: 1.25,
+                fontFamily: "Barlow Condensed",
+                fontStyle: "italic",
+                fontWeight: estCle || estMarque ? 800 : 600,
+                fontSize: (estCle ? 66 : 44) * u,
+                color: estMarque ? ROUGE : estCle ? JAUNE : "#FFFFFF",
+                WebkitTextStroke: `${(estCle ? 5 : 4) * u}px #141414`,
+                paintOrder: "stroke fill",
+                transform: `scale(${estCle ? 0.6 + 0.4 * p : 0.9 + 0.1 * p})`,
+                opacity: Math.min(1, p * 1.6),
+                textShadow: `0 ${3 * u}px ${4 * u}px rgba(0,0,0,0.5)`,
+                lineHeight: 1.15,
               }}
             >
               {mot}
@@ -205,6 +210,71 @@ const chemins: Record<NonNullable<Annotation["fleche"]>, string> = {
   "bas-gauche": "M 95 5 Q 30 10 10 85",
   "haut-droite": "M 5 95 Q 70 90 90 15",
   "haut-gauche": "M 95 95 Q 30 90 10 15",
+};
+
+// Cote avec flèche courbe qui part du texte et finit pile sur le point visé (style des références).
+const AnnotationCible: React.FC<{ a: Annotation & { cible: { x: number; y: number } }; style: Style }> = ({ a, style }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const u = useU();
+  const p = spring({ frame, fps, config: { damping: 12, stiffness: 170 } });
+  const trace = interpolate(frame, [5, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const sortie = interpolate(frame, [durationInFrames - 6, durationInFrames], [1, 0], { extrapolateLeft: "clamp" });
+  const tx = (a.x / 100) * width;
+  const ty = (a.y / 100) * height;
+  const cx = (a.cible.x / 100) * width;
+  const cy = (a.cible.y / 100) * height;
+  // départ sous le texte, vers la cible ; courbe vers l'extérieur
+  const sx = tx + Math.sign(cx - tx) * 10 * u;
+  const sy = ty + 28 * u;
+  const qx = sx + (cx - sx) * 0.15;
+  const qy = cy - (cy - sy) * 0.15;
+  const ang = Math.atan2(cy - qy, cx - qx);
+  const tete = 14 * u;
+  const karaoke = style === "karaoke";
+  return (
+    <AbsoluteFill style={{ opacity: sortie }}>
+      <svg width={width} height={height} style={{ position: "absolute", inset: 0 }}>
+        <path
+          d={`M ${sx} ${sy} Q ${qx} ${qy} ${cx} ${cy}`}
+          fill="none"
+          stroke={JAUNE}
+          strokeWidth={(karaoke ? 3.5 : 5) * u}
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray={1}
+          strokeDashoffset={1 - trace}
+          style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.7))" }}
+        />
+        {trace > 0.97 ? (
+          <path
+            d={`M ${cx} ${cy} L ${cx - tete * Math.cos(ang - 0.45)} ${cy - tete * Math.sin(ang - 0.45)} L ${cx - tete * Math.cos(ang + 0.45)} ${cy - tete * Math.sin(ang + 0.45)} Z`}
+            fill={JAUNE}
+            style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.7))" }}
+          />
+        ) : null}
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          left: tx,
+          top: ty,
+          transform: `translate(-50%, -50%) scale(${p})`,
+          fontFamily: karaoke ? "Poppins" : "Poppins",
+          fontStyle: "italic",
+          fontWeight: 800,
+          fontSize: (karaoke ? 46 : 40) * u,
+          color: JAUNE,
+          WebkitTextStroke: karaoke ? `${5 * u}px #141414` : undefined,
+          paintOrder: "stroke fill",
+          whiteSpace: "nowrap",
+          textShadow: `0 ${2 * u}px ${3 * u}px rgba(0,0,0,0.7)`,
+        }}
+      >
+        {a.texte}
+      </div>
+    </AbsoluteFill>
+  );
 };
 
 const AnnotationVue: React.FC<{ a: Annotation }> = ({ a }) => {
@@ -350,6 +420,49 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
   const c = entree === "cadre" ? interpolate(frame, [0, 16], [0, 1], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) }) : 1;
   const echelle = 0.62 + 0.38 * c;
   const angle = -7 * (1 - c);
+  const video = (
+    <OffthreadVideo src={staticFile(r.fichier)} startFrom={s(r.debut ?? 0)} muted={!son} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+  );
+  if (entree === "carrousel") {
+    // Ouverture façon référence : fond flou en noir et blanc, vignettes cadrées de blanc qui défilent, puis zoom plein écran.
+    const g = interpolate(frame, [14, 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+    const defile = interpolate(frame, [0, 22], [0, -0.55], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 2) });
+    const e = 0.56 + 0.44 * g;
+    const principale = (
+      <AbsoluteFill
+        style={{
+          transform: `translateX(${defile * 100 * (1 - g)}%) scale(${e})`,
+          border: g < 1 ? `${6 * u * (1 - g)}px solid #fff` : undefined,
+          overflow: "hidden",
+        }}
+      >
+        <AbsoluteFill style={{ transform: `scale(${pousse})` }}>{video}</AbsoluteFill>
+      </AbsoluteFill>
+    );
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#111" }}>
+        <AbsoluteFill style={{ filter: `grayscale(1) blur(${6 * u}px)`, opacity: 1 - g, transform: "scale(1.1)" }}>{video}</AbsoluteFill>
+        {[0.62, 1.24].map((dx, k) =>
+          g < 1 ? (
+            <AbsoluteFill key={`v${k}`} style={{ transform: `translateX(${(dx + defile) * 100}%) scale(0.56)`, border: `${6 * u}px solid #fff`, overflow: "hidden", opacity: 1 - g }}>
+              {video}
+            </AbsoluteFill>
+          ) : null,
+        )}
+        {principale}
+      </AbsoluteFill>
+    );
+  }
+  if (entree === "glisse") {
+    // Glissé rapide (whip) : le plan arrive de la droite avec un flou de mouvement.
+    const g = interpolate(frame, [0, 8], [1, 0], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#111", overflow: "hidden" }}>
+        <AbsoluteFill style={{ filter: `blur(${40 * u}px)`, transform: `translateX(${-g * 30}%) scale(1.2)` }}>{video}</AbsoluteFill>
+        <AbsoluteFill style={{ transform: `translateX(${g * 100}%) scale(${pousse})`, filter: g > 0.02 ? `blur(${g * 30 * u}px)` : undefined }}>{video}</AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ backgroundColor: "#111" }}>
       <AbsoluteFill
@@ -370,6 +483,25 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
         </AbsoluteFill>
       </AbsoluteFill>
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#fff", opacity: flash }} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// Éclat lumineux qui traverse l'image juste avant le carton de fin.
+const Reflet: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const x = interpolate(frame, [0, 15], [-0.3, 1.3]) * width;
+  const force = interpolate(frame, [0, 7, 9, 15], [0, 1, 1, 0], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse ${width * 0.5}px ${height * 0.18}px at ${x}px ${height * 0.42}px, rgba(255,255,255,${0.95 * force}), rgba(180,220,255,${0.35 * force}) 40%, transparent 70%)`,
+          mixBlendMode: "screen",
+        }}
+      />
+      <AbsoluteFill style={{ backgroundColor: "#fff", opacity: interpolate(frame, [7, 9, 13], [0, 0.3, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
     </AbsoluteFill>
   );
 };
@@ -405,20 +537,26 @@ export const Video: React.FC<Contenu> = (c) => {
         if (from >= finDebut) return null;
         return (
           <Sequence key={`s${i}`} from={from} durationInFrames={Math.min(s(st.duree), finDebut - from)}>
-            {c.style === "karaoke" ? <SousTitreKaraoke st={st} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
+            {c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
           </Sequence>
         );
       })}
 
       {(c.annotations ?? []).map((a, i) => (
         <Sequence key={`a${i}`} from={s(a.debut)} durationInFrames={s(a.duree)}>
-          <AnnotationVue a={a} />
+          {a.cible ? <AnnotationCible a={{ ...a, cible: a.cible }} style={c.style} /> : <AnnotationVue a={a} />}
         </Sequence>
       ))}
 
       <Sequence from={finDebut}>
         <Fin c={c} />
       </Sequence>
+
+      {c.fin.reflet ? (
+        <Sequence from={finDebut - 9} durationInFrames={16}>
+          <Reflet />
+        </Sequence>
+      ) : null}
 
       {c.son?.voix ? <Audio src={staticFile(c.son.voix)} /> : null}
       {c.son?.musique ? (
