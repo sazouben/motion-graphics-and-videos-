@@ -20,7 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets" | "nettete" | "iris"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets" | "nettete" | "iris" | "diagonale"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -503,6 +503,19 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
         {g < 1 ? vignette(-0.62, false) : null}
         {g < 1 ? vignette(0.62, false) : null}
         {vignette(0, true)}
+      </AbsoluteFill>
+    );
+  }
+  if (entree === "diagonale") {
+    // Diagonale : une bande jaune inclinée balaie l'écran de gauche à droite et découvre le plan derrière elle.
+    const p = interpolate(frame, [0, 18], [0, 1], { extrapolateRight: "clamp", easing: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) });
+    const haut = -10 + p * 150; // bord supérieur de la bande, en % de la largeur
+    const bas = haut - 40; // bord inférieur, décalé pour l'inclinaison
+    const l = 7; // épaisseur de la bande
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#0d0d0d", overflow: "hidden" }}>
+        <AbsoluteFill style={{ clipPath: p < 1 ? `polygon(0 0, ${haut}% 0, ${bas}% 100%, 0 100%)` : undefined, transform: `scale(${pousse})` }}>{video}</AbsoluteFill>
+        {p < 1 ? <AbsoluteFill style={{ backgroundColor: JAUNE, clipPath: `polygon(${haut}% 0, ${haut + l}% 0, ${bas + l}% 100%, ${bas}% 100%)` }} /> : null}
       </AbsoluteFill>
     );
   }
