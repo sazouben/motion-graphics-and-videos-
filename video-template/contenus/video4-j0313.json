@@ -54,14 +54,14 @@
   ],
   "annotations": [
     {
-      "texte": "No chuck key needed",
-      "debut": 16.9,
-      "duree": 2.8,
-      "x": 56,
-      "y": 31,
+      "texte": "Strong grip",
+      "debut": 22.0,
+      "duree": 3.5,
+      "x": 42,
+      "y": 54,
       "cible": {
-        "x": 94,
-        "y": 13
+        "x": 86,
+        "y": 42
       }
     }
   ],
