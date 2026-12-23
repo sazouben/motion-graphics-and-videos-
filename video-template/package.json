@@ -14,7 +14,8 @@
     "render:video4": "remotion render Video out/video4-j0313.mp4 --props=contenus/video4-j0313.json",
     "render:video5": "remotion render Video out/video5-arret-brusque.mp4 --props=contenus/video5-arret-brusque.json",
     "render:video5v2": "remotion render Video out/video5-v2-m14-20mm.mp4 --props=contenus/video5-v2-m14-20mm.json",
-    "render:video5v3": "remotion render Video out/video5-v3-20mm-m14.mp4 --props=contenus/video5-v3-20mm-m14.json"
+    "render:video5v3": "remotion render Video out/video5-v3-20mm-m14.mp4 --props=contenus/video5-v3-20mm-m14.json",
+    "render:video5v4": "remotion render Video out/video5-v4-20mm-m14.mp4 --props=contenus/video5-v4-20mm-m14.json"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
