@@ -20,7 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets" | "nettete"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -46,6 +46,7 @@ export type Contenu = {
   rushs: Rush[]; // mis bout à bout, dans l'ordre
   sousTitres: SousTitre[];
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
+  sousTitresSobres?: boolean; // sous-titres sobres : phrases entières en blanc, police droite, sans mot-clé ni effet karaoké
   fondSousTitres?: boolean; // gabarit karaoké : bandeau sombre derrière les sous-titres pour qu'ils se lisent sur tous les fonds
   annotations?: Annotation[];
   son?: { voix?: string; debutVoix?: number; musique?: string; volumeMusique?: number; volumeMusiqueFin?: number; sonDesRushs?: boolean }; // musique plus forte sur le carton de fin
@@ -179,6 +180,37 @@ const SousTitreKaraoke: React.FC<{ st: SousTitre; marque: string; fond?: boolean
             </span>
           );
         })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Sous-titres sobres : la phrase entière apparaît en fondu, police droite blanche sur un bandeau sombre discret.
+const SousTitreSobre: React.FC<{ st: SousTitre }> = ({ st }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const u = useU();
+  const entree = interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 2) });
+  const sortie = interpolate(frame, [durationInFrames - 4, durationInFrames], [1, 0], { extrapolateLeft: "clamp" });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 170 * u }}>
+      <div
+        style={{
+          maxWidth: 580 * u,
+          textAlign: "center",
+          fontFamily: "Poppins",
+          fontWeight: 600,
+          fontSize: 29 * u,
+          lineHeight: 1.35,
+          color: "#fff",
+          background: "rgba(0,0,0,0.58)",
+          borderRadius: 10 * u,
+          padding: `${8 * u}px ${18 * u}px`,
+          opacity: entree * sortie,
+          transform: `translateY(${(1 - entree) * 10 * u}px)`,
+        }}
+      >
+        {st.texte}
       </div>
     </AbsoluteFill>
   );
@@ -474,6 +506,15 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
       </AbsoluteFill>
     );
   }
+  if (entree === "nettete") {
+    // Mise au point : le plan sort du noir, flou et légèrement trop près, puis devient net en reculant doucement.
+    const p = interpolate(frame, [0, 20], [0, 1], { extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#000" }}>
+        <AbsoluteFill style={{ opacity: Math.min(1, p * 2.5), transform: `scale(${pousse * (1.1 - 0.1 * p)})`, filter: p < 1 ? `blur(${(1 - p) * 22 * u}px) brightness(${0.7 + 0.3 * p})` : undefined }}>{video}</AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
   if (entree === "volets") {
     // Volets : le plan arrive en 4 bandes verticales qui glissent en alternance du haut et du bas,
     // séparées par de fines lignes jaunes, puis se referment en plein écran.
@@ -588,7 +629,7 @@ export const Video: React.FC<Contenu> = (c) => {
         if (from >= limite) return null;
         return (
           <Sequence key={`s${i}`} from={from} durationInFrames={Math.min(s(st.duree), limite - from)}>
-            {c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} fond={c.fondSousTitres} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
+            {c.sousTitresSobres ? <SousTitreSobre st={st} /> : c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} fond={c.fondSousTitres} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
           </Sequence>
         );
       })}
