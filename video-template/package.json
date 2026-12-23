@@ -11,7 +11,8 @@
     "render:video1": "remotion render Video out/video1-taraudage-M3-M16.mp4 --props=contenus/video1-taraudage-M3-M16.json",
     "render:video2": "remotion render Video out/video2-percage-1-26mm.mp4 --props=contenus/video2-percage-1-26mm.json",
     "render:video3": "remotion render Video out/video3-capacite-26mm.mp4 --props=contenus/video3-capacite-26mm.json",
-    "render:video4": "remotion render Video out/video4-j0313.mp4 --props=contenus/video4-j0313.json"
+    "render:video4": "remotion render Video out/video4-j0313.mp4 --props=contenus/video4-j0313.json",
+    "render:video5": "remotion render Video out/video5-arret-brusque.mp4 --props=contenus/video5-arret-brusque.json"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

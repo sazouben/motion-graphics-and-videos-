@@ -1,0 +1,82 @@
+{
+  "style": "karaoke",
+  "sousTitresSobres": true,
+  "titre": {
+    "lignes": [
+      "Sudden Stop.",
+      "Secure Hold."
+    ],
+    "duree": 60,
+    "taille": 1.35
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/percage-26mm-arret.mp4",
+      "debut": 0,
+      "duree": 16.3,
+      "entree": "iris"
+    },
+    {
+      "fichier": "rushs/m3-arret-taraudage.mp4",
+      "debut": 0,
+      "duree": 17.73,
+      "entree": "coupe"
+    }
+  ],
+  "debutSousTitres": 0.5,
+  "sousTitres": [
+    {
+      "texte": "During drilling and tapping, a sudden machine stop can loosen the tool and interrupt your work.",
+      "duree": 7.02
+    },
+    {
+      "texte": "The FODBITS Drill Chuck features a self-locking structure",
+      "duree": 3.51
+    },
+    {
+      "texte": "designed to maintain a secure grip during sudden stops and reverse rotation,",
+      "duree": 5.27
+    },
+    {
+      "texte": "helping prevent accidental loosening of the drill bit or tap.",
+      "duree": 4.38
+    },
+    {
+      "texte": "No chuck key or extra tools are needed, just tighten and release by hand.",
+      "duree": 6.14
+    },
+    {
+      "texte": "With a stable grip and dependable performance,",
+      "duree": 3.07
+    },
+    {
+      "texte": "it helps operators work with more confidence and control.",
+      "duree": 3.94
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "Self-locking",
+      "debut": 7.0,
+      "duree": 3.5,
+      "x": 27,
+      "y": 42,
+      "cible": {
+        "x": 50,
+        "y": 33
+      }
+    }
+  ],
+  "son": {
+    "musique": "voix/musique-atelier-5.mp3",
+    "volumeMusique": 0.5,
+    "volumeMusiqueFin": 0.6
+  },
+  "fin": {
+    "duree": 5.5,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true,
+    "sousTitres": false
+  }
+}

@@ -20,7 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets" | "nettete"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets" | "nettete" | "iris"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -503,6 +503,22 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
         {g < 1 ? vignette(-0.62, false) : null}
         {g < 1 ? vignette(0.62, false) : null}
         {vignette(0, true)}
+      </AbsoluteFill>
+    );
+  }
+  if (entree === "iris") {
+    // Iris : le plan s'ouvre en cercle depuis le centre, bordé d'un anneau jaune qui s'efface une fois l'écran rempli.
+    const p = interpolate(frame, [0, 22], [0, 1], { extrapolateRight: "clamp", easing: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2) });
+    const r = p * 82; // en % de la diagonale normalisée (même référence pour clip-path et SVG)
+    const anneau = interpolate(frame, [18, 26], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#0d0d0d" }}>
+        <AbsoluteFill style={{ clipPath: p < 1 ? `circle(${r}% at 50% 45%)` : undefined, transform: `scale(${pousse * (1.06 - 0.06 * p)})` }}>{video}</AbsoluteFill>
+        {anneau > 0 ? (
+          <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            <circle cx="50%" cy="45%" r={`${r}%`} fill="none" stroke={JAUNE} strokeWidth={6 * u} opacity={anneau} />
+          </svg>
+        ) : null}
       </AbsoluteFill>
     );
   }
