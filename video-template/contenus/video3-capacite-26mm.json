@@ -3,17 +3,18 @@
   "fondSousTitres": true,
   "titre": {
     "lignes": [
-      "Same Chuck.",
+      "One Chuck.",
       "Bigger Holes."
     ],
-    "duree": 6.5
+    "duree": 60,
+    "taille": 1.35
   },
   "rushs": [
     {
       "fichier": "rushs/capacite-26mm.mp4",
       "debut": 0.0,
       "duree": 32.9,
-      "entree": "carrousel"
+      "entree": "volets"
     }
   ],
   "debutSousTitres": 0.5,
@@ -65,7 +66,7 @@
       "debut": 1.1,
       "duree": 2.8,
       "x": 40,
-      "y": 20,
+      "y": 27,
       "cible": {
         "x": 85,
         "y": 29
@@ -95,7 +96,7 @@
     }
   ],
   "son": {
-    "musique": "voix/musique-atelier-2.mp3",
+    "musique": "voix/musique-atelier-3.mp3",
     "volumeMusique": 0.5,
     "volumeMusiqueFin": 0.6
   },

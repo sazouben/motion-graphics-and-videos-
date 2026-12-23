@@ -20,7 +20,7 @@ export type Rush = {
   fichier: string; // vidéo dans public/rushs/
   debut?: number; // secondes à sauter au début du fichier
   duree: number; // secondes gardées
-  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
+  entree?: "coupe" | "zoom" | "cadre" | "carrousel" | "glisse" | "volets"; // transition d'arrivée : coupe sèche, zoom-flash, ou cadre incliné qui s'agrandit
 };
 
 export type SousTitre = {
@@ -42,7 +42,7 @@ export type Annotation = {
 
 export type Contenu = {
   style: Style;
-  titre: { lignes: string[]; duree: number }; // accroche en haut, dès la 1re seconde
+  titre: { lignes: string[]; duree: number; taille?: number }; // taille : multiplicateur de la police (1 par défaut) // accroche en haut, dès la 1re seconde
   rushs: Rush[]; // mis bout à bout, dans l'ordre
   sousTitres: SousTitre[];
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
@@ -76,6 +76,7 @@ const Titre: React.FC<{ c: Contenu }> = ({ c }) => {
   const u = useU();
   const sortie = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], { extrapolateLeft: "clamp" });
   const karaoke = c.style === "karaoke";
+  const t = c.titre.taille ?? 1;
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 * u, opacity: sortie }}>
       {c.titre.lignes.map((ligne, i) => {
@@ -94,7 +95,7 @@ const Titre: React.FC<{ c: Contenu }> = ({ c }) => {
               fontFamily: "Poppins",
               fontStyle: "italic",
               fontWeight: 800,
-              fontSize: 54 * u,
+              fontSize: 54 * u * t,
               letterSpacing: -1 * u,
               color: JAUNE,
               WebkitTextStroke: `${6 * u}px #000`,
@@ -110,7 +111,7 @@ const Titre: React.FC<{ c: Contenu }> = ({ c }) => {
             style={{
               ...commun,
               fontFamily: "Lilita One",
-              fontSize: 76 * u,
+              fontSize: 76 * u * t,
               color: "#FFF27A",
               WebkitTextStroke: `${8 * u}px #2A2200`,
               paintOrder: "stroke fill",
@@ -470,6 +471,31 @@ const RushVue: React.FC<{ r: Rush; son: boolean }> = ({ r, son }) => {
         {g < 1 ? vignette(-0.62, false) : null}
         {g < 1 ? vignette(0.62, false) : null}
         {vignette(0, true)}
+      </AbsoluteFill>
+    );
+  }
+  if (entree === "volets") {
+    // Volets : le plan arrive en 4 bandes verticales qui glissent en alternance du haut et du bas,
+    // séparées par de fines lignes jaunes, puis se referment en plein écran.
+    const n = 4;
+    const bandes = Array.from({ length: n }, (_, i) => {
+      const p = interpolate(frame, [i * 3, i * 3 + 12], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+      const sens = i % 2 === 0 ? -1 : 1;
+      return (
+        <AbsoluteFill key={i} style={{ clipPath: `inset(0 ${(n - 1 - i) * (100 / n)}% 0 ${i * (100 / n)}%)`, transform: `translateY(${sens * p * 100}%)` }}>
+          <AbsoluteFill style={{ transform: `scale(${pousse})` }}>{video}</AbsoluteFill>
+        </AbsoluteFill>
+      );
+    });
+    const lignes = interpolate(frame, [12, 22], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#111", overflow: "hidden" }}>
+        {bandes}
+        {lignes > 0
+          ? Array.from({ length: n - 1 }, (_, i) => (
+              <div key={i} style={{ position: "absolute", top: 0, bottom: 0, left: `${(i + 1) * (100 / n)}%`, width: 5 * u * lignes, marginLeft: -2.5 * u * lignes, backgroundColor: JAUNE, opacity: lignes }} />
+            ))
+          : null}
       </AbsoluteFill>
     );
   }
