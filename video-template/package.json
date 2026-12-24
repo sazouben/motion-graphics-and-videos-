@@ -18,7 +18,8 @@
     "render:video5v4": "remotion render Video out/video5-v4-20mm-m14.mp4 --props=contenus/video5-v4-20mm-m14.json",
     "render:video6": "remotion render Video out/video6-m20.mp4 --props=contenus/video6-m20.json",
     "render:video3final": "remotion render Video out/video3-final-wide-range-img.mp4 --props=contenus/video3-final-wide-range.json",
-    "render:video4final": "remotion render Video out/video4-final-img.mp4 --props=contenus/video4-final-different-results.json"
+    "render:video4final": "remotion render Video out/video4-final-img.mp4 --props=contenus/video4-final-different-results.json",
+    "render:video6final": "remotion render Video out/video6-final-img.mp4 --props=contenus/video6-final-holds-tight.json"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
