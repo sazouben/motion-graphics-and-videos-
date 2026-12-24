@@ -21,7 +21,8 @@
     "render:video4final": "remotion render Video out/video4-final-img.mp4 --props=contenus/video4-final-different-results.json",
     "render:video6final": "remotion render Video out/video6-final-img.mp4 --props=contenus/video6-final-holds-tight.json",
     "render:video5final": "remotion render Video out/video5-final-img.mp4 --props=contenus/video5-final-drill-tap.json",
-    "render:video6voix": "remotion render Video out/video6-final-voix.mp4 --props=contenus/video6-final-voix.json"
+    "render:video6voix": "remotion render Video out/video6-final-voix.mp4 --props=contenus/video6-final-voix.json",
+    "render:video5voix": "remotion render Video out/video5-final-voix.mp4 --props=contenus/video5-final-voix.json"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
