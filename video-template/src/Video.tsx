@@ -46,6 +46,7 @@ export type Contenu = {
   rushs: Rush[]; // mis bout à bout, dans l'ordre
   sousTitres: SousTitre[];
   debutSousTitres?: number; // seconde du 1er sous-titre (0,3 par défaut)
+  sousTitresDynamiques?: boolean; // sous-titres dynamiques : morceaux courts qui s'enchaînent au rythme de la voix, mot prononcé en jaune
   sousTitresSobres?: boolean; // sous-titres sobres : phrases entières en blanc, police droite, sans mot-clé ni effet karaoké
   fondSousTitres?: boolean; // gabarit karaoké : bandeau sombre derrière les sous-titres pour qu'ils se lisent sur tous les fonds
   annotations?: Annotation[];
@@ -211,6 +212,84 @@ const SousTitreSobre: React.FC<{ st: SousTitre }> = ({ st }) => {
         }}
       >
         {st.texte}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Sous-titres dynamiques : la phrase est découpée en morceaux de 2 à 4 mots qui s'enchaînent ;
+// le temps de chaque mot est estimé d'après sa longueur dans la durée de la phrase, et le mot en cours passe en jaune.
+const morceaux = (mots: string[]): number[][] => {
+  const groupes: number[][] = [];
+  let g: number[] = [];
+  mots.forEach((m, i) => {
+    g.push(i);
+    const fin = /[,.:;!?—]$/.test(m) || m === "—";
+    if ((fin && g.length >= 2) || g.length === 4) {
+      groupes.push(g);
+      g = [];
+    }
+  });
+  if (g.length) groupes.push(g);
+  // un mot resté seul à la fin rejoint le morceau précédent
+  if (groupes.length > 1 && groupes[groupes.length - 1].length === 1) groupes[groupes.length - 2].push(...groupes.pop()!);
+  return groupes;
+};
+
+const SousTitreDynamique: React.FC<{ st: SousTitre }> = ({ st }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const u = useU();
+  const mots = st.texte.split(" ");
+  const poids = mots.map((m) => m.replace(/[^\p{L}\p{N}]/gu, "").length + 2);
+  const total = poids.reduce((a, b) => a + b, 0);
+  const debuts: number[] = [];
+  poids.reduce((acc, p) => (debuts.push(acc), acc + (p / total) * durationInFrames), 0);
+  let courant = 0;
+  debuts.forEach((d, i) => { if (frame >= d) courant = i; });
+  const groupes = morceaux(mots);
+  const gi = Math.max(0, groupes.findIndex((g) => g.includes(courant)));
+  const groupe = groupes[gi];
+  const debutGroupe = debuts[groupe[0]];
+  const entree = interpolate(frame - debutGroupe, [0, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 2) });
+  const sortie = interpolate(frame, [durationInFrames - 3, durationInFrames], [1, 0], { extrapolateLeft: "clamp" });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 175 * u }}>
+      <div
+        key={gi}
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: `0 ${9 * u}px`,
+          maxWidth: 600 * u,
+          background: "rgba(0,0,0,0.58)",
+          borderRadius: 10 * u,
+          padding: `${8 * u}px ${18 * u}px`,
+          opacity: entree * sortie,
+          transform: `translateY(${(1 - entree) * 14 * u}px)`,
+        }}
+      >
+        {groupe.map((i) => {
+          const actif = i === courant;
+          const p = spring({ frame: frame - debuts[i], fps, config: { damping: 14, stiffness: 260 } });
+          return (
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                fontFamily: "Poppins",
+                fontWeight: 600,
+                fontSize: 36 * u,
+                lineHeight: 1.3,
+                color: actif ? JAUNE : "#fff",
+                transform: `scale(${actif ? 1 + 0.06 * p : 1})`,
+              }}
+            >
+              {mots[i]}
+            </span>
+          );
+        })}
       </div>
     </AbsoluteFill>
   );
@@ -658,7 +737,7 @@ export const Video: React.FC<Contenu> = (c) => {
         if (from >= limite) return null;
         return (
           <Sequence key={`s${i}`} from={from} durationInFrames={Math.min(s(st.duree), limite - from)}>
-            {c.sousTitresSobres ? <SousTitreSobre st={st} /> : c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} fond={c.fondSousTitres} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
+            {c.sousTitresDynamiques ? <SousTitreDynamique st={st} /> : c.sousTitresSobres ? <SousTitreSobre st={st} /> : c.style === "karaoke" ? <SousTitreKaraoke st={st} marque={c.fin.marque} fond={c.fondSousTitres} /> : <SousTitreEncadre st={st} marque={c.fin.marque} />}
           </Sequence>
         );
       })}
