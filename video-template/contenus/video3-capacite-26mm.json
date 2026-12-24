@@ -1,0 +1,110 @@
+{
+  "style": "karaoke",
+  "fondSousTitres": true,
+  "titre": {
+    "lignes": [
+      "One Chuck.",
+      "Bigger Holes."
+    ],
+    "duree": 60,
+    "taille": 1.35
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/capacite-26mm.mp4",
+      "debut": 0.0,
+      "duree": 32.9,
+      "entree": "volets"
+    }
+  ],
+  "debutSousTitres": 0.5,
+  "sousTitres": [
+    {
+      "texte": "A 26 millimeter hole does not always need a 26 millimeter chuck.",
+      "motCle": "chuck.",
+      "duree": 5.51
+    },
+    {
+      "texte": "The FODBITS drill and tap chuck clamps shanks from 1 to 16 millimeters,",
+      "motCle": "16",
+      "duree": 5.92
+    },
+    {
+      "texte": "yet it is built to drill holes up to 26 millimeters",
+      "motCle": "26",
+      "duree": 4.84
+    },
+    {
+      "texte": "and tap threads up to M24.",
+      "motCle": "M24.",
+      "duree": 2.96
+    },
+    {
+      "texte": "With a reduced-shank drill bit,",
+      "motCle": "reduced-shank",
+      "duree": 2.96
+    },
+    {
+      "texte": "you can take on larger work without changing to a larger chuck.",
+      "motCle": "larger",
+      "duree": 5.92
+    },
+    {
+      "texte": "More capacity from the machine you already have.",
+      "motCle": "capacity",
+      "duree": 4.3
+    },
+    {
+      "texte": "FODBITS — Grip tight. Drill steady. Get more done.",
+      "motCle": "FODBITS",
+      "duree": 4.4
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "Reduced shank",
+      "debut": 1.1,
+      "duree": 2.8,
+      "x": 40,
+      "y": 27,
+      "cible": {
+        "x": 85,
+        "y": 29
+      }
+    },
+    {
+      "texte": "φ26mm",
+      "debut": 1.5,
+      "duree": 2.4,
+      "x": 20,
+      "y": 44,
+      "cible": {
+        "x": 58,
+        "y": 57
+      }
+    },
+    {
+      "texte": "φ26mm hole",
+      "debut": 29.6,
+      "duree": 3.2,
+      "x": 28,
+      "y": 45,
+      "cible": {
+        "x": 60,
+        "y": 59
+      }
+    }
+  ],
+  "son": {
+    "musique": "voix/musique-atelier-3.mp3",
+    "volumeMusique": 0.5,
+    "volumeMusiqueFin": 0.6
+  },
+  "fin": {
+    "duree": 4.6,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true,
+    "sousTitres": true
+  }
+}

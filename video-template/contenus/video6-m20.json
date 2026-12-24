@@ -1,0 +1,87 @@
+{
+  "style": "karaoke",
+  "sousTitresSobres": true,
+  "titre": {
+    "lignes": [
+      "Powerful Grip.",
+      "M20 Tapping."
+    ],
+    "duree": 60,
+    "taille": 1.35
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/m20-taraudage.mp4",
+      "debut": 0,
+      "duree": 34.25,
+      "entree": "diagonale"
+    }
+  ],
+  "debutSousTitres": 0.5,
+  "sousTitres": [
+    {
+      "texte": "When slipping occurs during large thread tapping, it may reduce machining speed, affect the workflow or scrap the workpiece.",
+      "duree": 6.0
+    },
+    {
+      "texte": "The FODBITS Drill Chuck delivers powerful clamping force to keep the tap firmly locked in place,",
+      "duree": 5.5
+    },
+    {
+      "texte": "supporting threads up to M24.",
+      "duree": 2.5
+    },
+    {
+      "texte": "As cutting resistance increases, the grip becomes tighter,",
+      "duree": 4.8
+    },
+    {
+      "texte": "helping reduce slipping and repeated adjustments during operation.",
+      "duree": 5.0
+    },
+    {
+      "texte": "Simply tighten by hand, complete the thread and release by hand.",
+      "duree": 5.5
+    },
+    {
+      "texte": "Strong grip, smooth tapping and reliable performance for demanding work.",
+      "duree": 4.4
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "M20",
+      "debut": 13.0,
+      "duree": 3.2,
+      "x": 62,
+      "y": 36,
+      "cible": {
+        "x": 24,
+        "y": 33
+      }
+    },
+    {
+      "texte": "Strong grip",
+      "debut": 23.0,
+      "duree": 3.5,
+      "x": 66,
+      "y": 52,
+      "cible": {
+        "x": 42,
+        "y": 40
+      }
+    }
+  ],
+  "son": {
+    "musique": "voix/musique-atelier-7.mp3",
+    "volumeMusique": 0.5,
+    "volumeMusiqueFin": 0.6
+  },
+  "fin": {
+    "duree": 5.5,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true,
+    "sousTitres": false
+  }
+}

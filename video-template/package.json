@@ -1,0 +1,37 @@
+{
+  "name": "video-template",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gabarits de vid\u00e9os FODBITS verticales : remplis contenus/*.json, mets tes rushs, lance le rendu.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Video out/video.mp4 --props=contenus/mandrin-13mm.json",
+    "render:13": "remotion render Video out/mandrin-13mm.mp4 --props=contenus/mandrin-13mm.json",
+    "render:16": "remotion render Video out/mandrin-16mm.mp4 --props=contenus/mandrin-16mm.json",
+    "render:video1": "remotion render Video out/video1-taraudage-M3-M16.mp4 --props=contenus/video1-taraudage-M3-M16.json",
+    "render:video2": "remotion render Video out/video2-percage-1-26mm.mp4 --props=contenus/video2-percage-1-26mm.json",
+    "render:video3": "remotion render Video out/video3-capacite-26mm.mp4 --props=contenus/video3-capacite-26mm.json",
+    "render:video4": "remotion render Video out/video4-j0313.mp4 --props=contenus/video4-j0313.json",
+    "render:video5": "remotion render Video out/video5-arret-brusque.mp4 --props=contenus/video5-arret-brusque.json",
+    "render:video5v2": "remotion render Video out/video5-v2-m14-20mm.mp4 --props=contenus/video5-v2-m14-20mm.json",
+    "render:video5v3": "remotion render Video out/video5-v3-20mm-m14.mp4 --props=contenus/video5-v3-20mm-m14.json",
+    "render:video5v4": "remotion render Video out/video5-v4-20mm-m14.mp4 --props=contenus/video5-v4-20mm-m14.json",
+    "render:video6": "remotion render Video out/video6-m20.mp4 --props=contenus/video6-m20.json",
+    "render:video3final": "remotion render Video out/video3-final-wide-range-img.mp4 --props=contenus/video3-final-wide-range.json",
+    "render:video4final": "remotion render Video out/video4-final-img.mp4 --props=contenus/video4-final-different-results.json",
+    "render:video6final": "remotion render Video out/video6-final-img.mp4 --props=contenus/video6-final-holds-tight.json",
+    "render:video5final": "remotion render Video out/video5-final-img.mp4 --props=contenus/video5-final-drill-tap.json",
+    "render:video6voix": "remotion render Video out/video6-final-voix.mp4 --props=contenus/video6-final-voix.json",
+    "render:video5voix": "remotion render Video out/video5-final-voix.mp4 --props=contenus/video5-final-voix.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "style": "encadre",
+  "titre": {
+    "lignes": [
+      "1–16mm Range",
+      "Easy Operation"
+    ],
+    "duree": 7
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/16mm-01.mp4",
+      "debut": 0,
+      "duree": 6
+    },
+    {
+      "fichier": "rushs/16mm-02.mp4",
+      "debut": 0,
+      "duree": 6
+    },
+    {
+      "fichier": "rushs/16mm-03.mp4",
+      "debut": 0,
+      "duree": 6
+    },
+    {
+      "fichier": "rushs/16mm-04.mp4",
+      "debut": 0,
+      "duree": 6
+    }
+  ],
+  "debutSousTitres": 0.3,
+  "sousTitres": [
+    {
+      "texte": "From the smallest bits to the big ones",
+      "duree": 2.6
+    },
+    {
+      "texte": "the FODBITS drill chuck holds 1 to 16 mm",
+      "duree": 2.8
+    },
+    {
+      "texte": "a wider range than any standard chuck",
+      "duree": 2.6
+    },
+    {
+      "texte": "On the radial drill, from drilling",
+      "duree": 2.4
+    },
+    {
+      "texte": "to tapping",
+      "duree": 1.8
+    },
+    {
+      "texte": "with virtually no tool slippage",
+      "duree": 2.6
+    },
+    {
+      "texte": "easy to operate and quick bit changes",
+      "duree": 2.6
+    },
+    {
+      "texte": "built for a long service life",
+      "duree": 2.4
+    },
+    {
+      "texte": "lock in tight and get to work",
+      "duree": 2.4
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "φ1mm",
+      "debut": 1,
+      "duree": 2.5,
+      "x": 30,
+      "y": 40,
+      "fleche": "bas-droite",
+      "cercle": {
+        "x": 45,
+        "y": 52,
+        "taille": 55
+      }
+    },
+    {
+      "texte": "φ16mm",
+      "debut": 8,
+      "duree": 3,
+      "x": 70,
+      "y": 45,
+      "fleche": "bas-gauche"
+    }
+  ],
+  "son": {
+    "volumeMusique": 0.25,
+    "sonDesRushs": false
+  },
+  "fin": {
+    "duree": 2.5,
+    "marque": "FODBITS",
+    "site": "www.fodbits.com"
+  }
+}

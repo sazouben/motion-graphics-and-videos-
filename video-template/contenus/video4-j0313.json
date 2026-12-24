@@ -1,0 +1,80 @@
+{
+  "style": "karaoke",
+  "sousTitresSobres": true,
+  "titre": {
+    "lignes": [
+      "Same Drill.",
+      "Stronger Grip."
+    ],
+    "duree": 60,
+    "taille": 1.35
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/j0313-taraudage.mp4",
+      "debut": 0,
+      "duree": 33.95,
+      "entree": "nettete"
+    }
+  ],
+  "debutSousTitres": 0.5,
+  "sousTitres": [
+    {
+      "texte": "The same handheld drill, but a different chuck, can make all the difference.",
+      "duree": 16.1
+    },
+    {
+      "texte": "The FODBITS J0313 Drill Chuck combines a short, compact body",
+      "duree": 2.64
+    },
+    {
+      "texte": "with powerful clamping force and strong machining ability,",
+      "duree": 2.11
+    },
+    {
+      "texte": "keeping drill bits and taps securely in place.",
+      "duree": 2.11
+    },
+    {
+      "texte": "It supports drilling up to 16 millimeters and tapping from M3 to M12,",
+      "duree": 3.43
+    },
+    {
+      "texte": "helping you handle more jobs with the same tool.",
+      "duree": 2.37
+    },
+    {
+      "texte": "No chuck key needed, just tighten and loosen by hand.",
+      "duree": 2.64
+    },
+    {
+      "texte": "Compact design, secure grip and smoother work.",
+      "duree": 1.85
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "Strong grip",
+      "debut": 22.0,
+      "duree": 3.5,
+      "x": 42,
+      "y": 54,
+      "cible": {
+        "x": 86,
+        "y": 42
+      }
+    }
+  ],
+  "son": {
+    "musique": "voix/musique-atelier-4.mp3",
+    "volumeMusique": 0.5,
+    "volumeMusiqueFin": 0.6
+  },
+  "fin": {
+    "duree": 5.5,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true,
+    "sousTitres": false
+  }
+}

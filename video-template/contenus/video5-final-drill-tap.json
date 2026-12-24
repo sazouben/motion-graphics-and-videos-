@@ -1,0 +1,97 @@
+{
+  "style": "karaoke",
+  "sousTitresSobres": true,
+  "titre": {
+    "lignes": [
+      "Drill It. Tap It.",
+      "Same Chuck."
+    ],
+    "duree": 60,
+    "taille": 1.3
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/percage-20mm-action.mp4",
+      "debut": 0,
+      "duree": 16.95,
+      "entree": "iris"
+    },
+    {
+      "fichier": "rushs/m14-taraudage-2.mp4",
+      "debut": 0,
+      "duree": 18.3,
+      "entree": "coupe"
+    }
+  ],
+  "debutSousTitres": 0.5,
+  "sousTitres": [
+    {
+      "texte": "During drilling and tapping, heavy cutting loads can loosen a standard chuck and interrupt your work.",
+      "duree": 5.5
+    },
+    {
+      "texte": "The FODBITS Drill Chuck features a self-locking structure:",
+      "duree": 3.0
+    },
+    {
+      "texte": "its grip rises with the cutting load, helping prevent accidental loosening of the drill bit or tap.",
+      "duree": 7.8
+    },
+    {
+      "texte": "No chuck key or extra tools needed: just tighten by hand.",
+      "duree": 4.5
+    },
+    {
+      "texte": "With a stable grip and dependable performance,",
+      "duree": 2.5
+    },
+    {
+      "texte": "it helps operators work with more confidence and control.",
+      "duree": 3.0
+    },
+    {
+      "texte": "It holds firm, even in reverse rotation,",
+      "duree": 3.7
+    },
+    {
+      "texte": "then releases by hand in seconds.",
+      "duree": 4.75
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "φ20mm",
+      "debut": 1.0,
+      "duree": 3.2,
+      "x": 24,
+      "y": 52,
+      "cible": {
+        "x": 58,
+        "y": 50
+      }
+    },
+    {
+      "texte": "M14",
+      "debut": 21.0,
+      "duree": 3.2,
+      "x": 24,
+      "y": 56,
+      "cible": {
+        "x": 62,
+        "y": 50
+      }
+    }
+  ],
+  "son": {
+    "musique": "voix/musique-atelier-5.mp3",
+    "volumeMusique": 0.5,
+    "volumeMusiqueFin": 0.6
+  },
+  "fin": {
+    "duree": 5.5,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true,
+    "sousTitres": false
+  }
+}

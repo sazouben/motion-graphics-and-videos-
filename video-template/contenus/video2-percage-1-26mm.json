@@ -1,0 +1,100 @@
+{
+  "style": "karaoke",
+  "titre": {
+    "lignes": [
+      "Drill Big.",
+      "Hold Tight."
+    ],
+    "duree": 7.0
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/percage-26mm.mp4",
+      "debut": 0.0,
+      "duree": 8.0,
+      "entree": "carrousel"
+    },
+    {
+      "fichier": "rushs/percage-26mm-accelere.mp4",
+      "debut": 0.0,
+      "duree": 25.21,
+      "entree": "coupe"
+    }
+  ],
+  "debutSousTitres": 0.5,
+  "sousTitres": [
+    {
+      "texte": "Drilling a 26 mm hole in metal takes serious grip.",
+      "motCle": "grip.",
+      "duree": 4.71
+    },
+    {
+      "texte": "The FODBITS drill chuck is designed for demanding drilling jobs,",
+      "motCle": "demanding",
+      "duree": 3.96
+    },
+    {
+      "texte": "delivering strong, reliable clamping force",
+      "motCle": "clamping",
+      "duree": 2.03
+    },
+    {
+      "texte": "that keeps the bit firmly in place,",
+      "motCle": "firmly",
+      "duree": 3.08
+    },
+    {
+      "texte": "with virtually no tool slippage, even under heavy load.",
+      "motCle": "slippage,",
+      "duree": 3.83
+    },
+    {
+      "texte": "It offers a wider working range than a standard drill chuck,",
+      "motCle": "wider",
+      "duree": 3.38
+    },
+    {
+      "texte": "and it stays easy to operate.",
+      "motCle": "easy",
+      "duree": 2.45
+    },
+    {
+      "texte": "Tighter grip, steadier drilling, longer service life.",
+      "motCle": "steadier",
+      "duree": 4.2
+    },
+    {
+      "texte": "FODBITS. Lock in tight and get to work.",
+      "motCle": "FODBITS.",
+      "duree": 3.51
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "φ26mm",
+      "debut": 9.0,
+      "duree": 3.0,
+      "x": 64,
+      "y": 35,
+      "cible": {
+        "x": 32.5,
+        "y": 43
+      }
+    }
+  ],
+  "son": {
+    "voix": "voix/video2-voix-v2.mp3",
+    "debutVoix": 0.5,
+    "musique": "voix/musique-atelier-2.mp3",
+    "volumeMusique": 0.16,
+    "volumeMusiqueFin": 0.55
+  },
+  "fin": {
+    "duree": 5.47,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true,
+    "sousTitres": true
+  },
+  "fondSousTitres": true
+}

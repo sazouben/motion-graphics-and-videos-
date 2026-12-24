@@ -1,0 +1,114 @@
+{
+  "style": "karaoke",
+  "titre": {
+    "lignes": [
+      "Small Bit.",
+      "Big Hole."
+    ],
+    "duree": 7.0
+  },
+  "rushs": [
+    {
+      "fichier": "rushs/percage-1mm.mp4",
+      "debut": 15.0,
+      "duree": 4.0,
+      "entree": "carrousel"
+    },
+    {
+      "fichier": "rushs/percage-20mm.mp4",
+      "debut": 9.0,
+      "duree": 33.94,
+      "entree": "glisse"
+    }
+  ],
+  "debutSousTitres": 3.0,
+  "sousTitres": [
+    {
+      "texte": "Drilling a 20 mm hole in metal takes serious grip.",
+      "motCle": "grip.",
+      "duree": 5.03
+    },
+    {
+      "texte": "The FODBITS drill chuck is designed for demanding drilling jobs,",
+      "motCle": "demanding",
+      "duree": 4.48
+    },
+    {
+      "texte": "delivering strong, reliable clamping force",
+      "motCle": "clamping",
+      "duree": 2.39
+    },
+    {
+      "texte": "that keeps the bit firmly in place,",
+      "motCle": "firmly",
+      "duree": 3.42
+    },
+    {
+      "texte": "with virtually no tool slippage, even under heavy load.",
+      "motCle": "slippage,",
+      "duree": 5.21
+    },
+    {
+      "texte": "It offers a wider working range than a standard drill chuck,",
+      "motCle": "wider",
+      "duree": 4.3
+    },
+    {
+      "texte": "and it stays easy to operate.",
+      "motCle": "easy",
+      "duree": 2.93
+    },
+    {
+      "texte": "Tighter grip, steadier drilling, longer service life.",
+      "motCle": "steadier",
+      "duree": 4.95
+    },
+    {
+      "texte": "FODBITS. Lock in tight and get to work.",
+      "motCle": "FODBITS.",
+      "duree": 2.23
+    },
+    {
+      "texte": "Distributors, contact us at fodbits.com.",
+      "motCle": "fodbits.com.",
+      "duree": 2.0
+    }
+  ],
+  "annotations": [
+    {
+      "texte": "φ1mm",
+      "debut": 0.9,
+      "duree": 3.0,
+      "x": 64,
+      "y": 39,
+      "cible": {
+        "x": 37.5,
+        "y": 46.5
+      }
+    },
+    {
+      "texte": "φ20mm",
+      "debut": 6.3,
+      "duree": 3.6,
+      "x": 30,
+      "y": 40,
+      "cible": {
+        "x": 60,
+        "y": 52
+      }
+    }
+  ],
+  "son": {
+    "voix": "voix/video2-voix.mp3",
+    "debutVoix": 3.0,
+    "musique": "voix/musique-atelier-2.mp3",
+    "volumeMusique": 0.16,
+    "volumeMusiqueFin": 0.55
+  },
+  "fin": {
+    "duree": 3.6,
+    "marque": "FODBITS",
+    "logo": "fin/fodbits-logo.png",
+    "reflet": true
+  }
+}
