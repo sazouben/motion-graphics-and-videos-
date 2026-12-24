@@ -71,17 +71,6 @@
       }
     },
     {
-      "texte": "Self-locking",
-      "debut": 6.5,
-      "duree": 3.2,
-      "x": 25,
-      "y": 40,
-      "cible": {
-        "x": 50,
-        "y": 30
-      }
-    },
-    {
       "texte": "M14",
       "debut": 21.0,
       "duree": 3.2,
