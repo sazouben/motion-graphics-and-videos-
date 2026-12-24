@@ -27,6 +27,7 @@ export type SousTitre = {
   texte: string;
   motCle?: string; // style karaoké : le mot mis en avant (plus gros, jaune)
   duree: number; // secondes à l'écran ; les sous-titres s'enchaînent
+  tempsMots?: number[]; // sous-titres dynamiques : début de chaque mot (s, depuis le début du sous-titre), calé sur la voix
 };
 
 export type Annotation = {
@@ -244,7 +245,8 @@ const SousTitreDynamique: React.FC<{ st: SousTitre }> = ({ st }) => {
   const poids = mots.map((m) => m.replace(/[^\p{L}\p{N}]/gu, "").length + 2);
   const total = poids.reduce((a, b) => a + b, 0);
   const debuts: number[] = [];
-  poids.reduce((acc, p) => (debuts.push(acc), acc + (p / total) * durationInFrames), 0);
+  if (st.tempsMots && st.tempsMots.length === mots.length) st.tempsMots.forEach((t) => debuts.push(t * fps));
+  else poids.reduce((acc, p) => (debuts.push(acc), acc + (p / total) * durationInFrames), 0);
   let courant = 0;
   debuts.forEach((d, i) => { if (frame >= d) courant = i; });
   const groupes = morceaux(mots);
